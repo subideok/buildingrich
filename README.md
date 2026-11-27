@@ -52,9 +52,9 @@ HEADER: 회사소개 / 빌딩 솔루션(드롭다운: 공실·임대수익 개�
 
 ## 아임웹에 올리는 방법
 
-1. 이 저장소가 Public이면 jsDelivr로 바로 불러올 수 있다: `https://cdn.jsdelivr.net/gh/<owner>/buildingrich@main/...`
+1. 이 저장소가 Public이면 jsDelivr로 바로 불러올 수 있다: `https://cdn.jsdelivr.net/gh/subideok/buildingrich@main/...`
 2. 아임웹 페이지에 코드 위젯 하나를 넣고 `imweb/main-embed.html` 내용을 붙여넣는다.
-3. 수정 후 push하면 jsDelivr 캐시 때문에 바로 안 바뀔 수 있다. 확정 버전은 태그(`@v1.0.0`)로 고정하거나 `https://purge.jsdelivr.net/gh/<owner>/buildingrich@main/css/style.css` 로 캐시를 비운다.
+3. 수정 후 push하면 jsDelivr 캐시 때문에 바로 안 바뀔 수 있다. 확정 버전은 태그(`@v1.0.0`)로 고정하거나 `https://purge.jsdelivr.net/gh/subideok/buildingrich@main/css/style.css` 로 캐시를 비운다.
 4. 아임웹 기본 헤더·푸터를 쓸 경우 embed의 `<header class="hd">`, `<footer class="ft">` 는 지우고 아임웹 메뉴로 대체한다. 폼도 실제 접수는 아임웹 입력폼 위젯으로 교체하는 것이 안전하다(현재 폼은 디자인용).
 5. 스타일은 모두 `.br` 아래로 스코프되어 있어 아임웹 기본 스타일과 충돌을 줄였다. 모바일 전환은 뷰포트가 아니라 `.br` 컨테이너 폭 기준(@container)이다.
 
