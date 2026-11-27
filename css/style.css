@@ -4,7 +4,8 @@
    ※확인 필요 수치는 class="chk" 태그가 붙어 있음 (검색: chk) */
 .br{--navy:#13235B;--navy-d:#0C1840;--navy-dd:#08112F;--gold:#F2C230;--teal:#0F7F6A;--teal-l:#E6F3F0;--ink:#0E1526;--sub:#4A5468;--mute:#6B7487;--line:#E3E7EF;--bg2:#F4F6FA;
   container-type:inline-size;container-name:br;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
-.br *{box-sizing:border-box}
+.br *{box-sizing:border-box;font-family:inherit}
+.br button,.br input,.br select,.br textarea{font-family:inherit}
 .br img{display:block;max-width:100%}
 .br a{text-decoration:none;color:inherit}
 .br h1,.br h2,.br h3,.br p{margin:0}
