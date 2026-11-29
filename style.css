@@ -1,0 +1,33 @@
+#br-main{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#1A1F2C;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:normal;background:#fff;overflow-x:hidden}
+#br-main *{box-sizing:border-box}
+#br-main a{text-decoration:none}
+#br-main img{max-width:none}
+#br-main h1,#br-main h2,#br-main h3,#br-main p{font-family:inherit}
+@keyframes brMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#br-main .br-h1:hover{background:#1C2C66 !important;color:#fff !important}
+#br-main .br-h2:hover{background:#0B194C !important;color:#fff !important}
+#br-main .br-h3:hover{transform:scale(1.05) !important}
+#br-main .br-h4:hover{color:#fff !important;padding-left:8px !important;text-decoration:underline !important;text-underline-offset:6px !important}
+#br-main .br-h5:hover{transform:scale(1.05) !important}
+#br-main .br-h6:hover{color:#fff !important;padding-left:8px !important;text-decoration:underline !important;text-underline-offset:6px !important}
+#br-main .br-h7:hover{transform:scale(1.05) !important}
+#br-main .br-h8:hover{color:#fff !important;padding-left:8px !important;text-decoration:underline !important;text-underline-offset:6px !important}
+#br-main .br-h9:hover{color:#0B194C !important;padding-left:8px !important;text-decoration:underline !important;text-underline-offset:6px !important}
+#br-main .br-h10:hover{color:#A9C1FF !important}
+#br-main .br-h11:hover{animation-play-state:paused !important}
+#br-main .br-h12:hover{color:#A9C1FF !important}
+#br-main .br-h13:hover{color:#A9C1FF !important}
+#br-main .br-h14:hover{background:#F5DC00 !important;color:#191600 !important}
+#br-main .br-h15:hover{background:#1C2C66 !important}
+@media (max-width:900px){
+#br-main>section{padding:80px 20px !important}
+#br-main .br-h1{font-size:40px !important}
+#br-main h2{font-size:32px !important}
+#br-main h3{font-size:28px !important}
+#br-main .br-prob,#br-main .br-diag{grid-template-columns:1fr !important}
+#br-main [data-br-panel]>div{min-height:0 !important;padding:24px !important}
+#br-main .br-diag-line{display:none}
+#br-main .br-diag{gap:12px !important;margin-bottom:20px}
+#br-main .br-rev{width:300px !important}
+#br-main .br-heroviz{zoom:.78}
+}
