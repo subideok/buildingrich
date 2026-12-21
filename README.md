@@ -11,7 +11,7 @@
 - `sections/페이지/섹션/section.html` : 그 섹션 코드. 옆의 `img/`, `icon/`가 그 섹션 이미지, `preview.jpg`는 완성 기준 캡처
 - `pages/페이지.html` : 페이지 전체 미리보기 (저장소를 내려받아 브라우저로 열기)
 - `test/페이지.html` : 로더 방식 그대로 섹션을 조립한 테스트 페이지
-- `imweb-widget-codes.md` : 섹션별로 코드 위젯에 붙일 코드 (커밋 0363550 고정 주소)
+- `imweb-widget-codes.md` : 섹션별로 코드 위젯에 붙일 코드 (커밋 c3673ff 고정 주소)
 
 ## 페이지와 섹션
 | 페이지 | 폴더 | 섹션 |
