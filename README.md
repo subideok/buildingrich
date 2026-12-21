@@ -30,17 +30,18 @@
 
 | 페이지 | 아임웹 페이지 URL |
 |---|---|
-| 메인 | `/` |
+| 메인 | `/index` (`/`로 열려도 같음) |
 | 회사소개 | `/about` |
-| 솔루션 공실·임대수익 개선 | `/solution-vacancy` |
-| 솔루션 매각전략 | `/solution-sale` |
-| 솔루션 공사서비스 | `/solution-construction` |
-| 서비스 안내 | `/service` |
-| 성공사례 목록 | `/case` |
-| 성공사례 상세 01~34 | `/case-01` ~ `/case-34` (두 자리 번호) |
+| 빌딩 솔루션 | `/solutions` |
+| 공실·임대수익 개선 | `/vacancy` |
+| 매각 전략 | `/sales-strategy` |
+| 공사서비스 | `/construction` |
+| 성공사례 | `/projects` |
+| 성공사례 상세 | `/case01` ~ `/case34` |
+| 서비스 안내 | `/services` |
 | 강의/세미나 | `/edu` |
 
-강의/세미나(`/edu`)와 성공사례(`/case`)는 `br-common.js`의 `NO_FP_PATHS`에 이미 들어 있어 섹션 스크롤이 빠집니다.
+성공사례(`/projects`, `/case01`~`/case34`)와 강의/세미나(`/edu`)는 `br-common.js`에서 섹션 스크롤이 빠지도록 맞춰 두었습니다.
 
 ## 아임웹에 넣는 법
 1. 아임웹 섹션 하나에 코드 위젯 하나. 섹션 설정은 위아래 여백 0, 가로 100% 확장.

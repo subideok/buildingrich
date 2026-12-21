@@ -9,12 +9,12 @@
 
   /* ===== 설정 ===== */
   var FP_ON = true;                       // 섹션 스크롤 쓰지 않으면 false (추가금 미선택 시)
-  var NO_FP_PATHS = ['/case', '/edu'];    // 섹션 스크롤 뺄 페이지 주소(아임웹 실제 URL로 바꾸기). 하위 주소까지 포함
+  var NO_FP_PATHS = ['/projects', '/edu'];    // 섹션 스크롤 뺄 페이지 주소(아임웹 실제 URL로 바꾸기). 하위 주소까지 포함
   var SNAP_SELECTOR = 'section[data-screen-label], .br-snap'; // 멈출 위치. 아임웹 기본 위젯 섹션은 섹션 설정의 CSS 클래스에 br-snap 추가
   var HEADER_OFFSET = 0;                  // 고정 헤더 때문에 가려지면 헤더 높이(px) 입력
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
-  var noFp = !FP_ON || NO_FP_PATHS.some(function (p) { return path === p || path.indexOf(p + '/') === 0; }) || document.querySelector('[data-no-fp]');
+  var noFp = !FP_ON || /^\/case\d+$/.test(path) || NO_FP_PATHS.some(function (p) { return path === p || path.indexOf(p + '/') === 0; }) || document.querySelector('[data-no-fp]');
 
   function fit() {
     document.querySelectorAll('[data-fit]').forEach(function (w) {
