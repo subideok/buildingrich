@@ -1,18 +1,44 @@
-# 빌딩앤리치 메인 시안2 (PC)
+# 빌딩앤리치 2차 수정시안 (섹션 스크롤 적용안)
 
-## 파일
-- section.html : 본문 마크업 (헤더 ~ 푸터)
-- style.css : 스타일
-- buildingrich.js : 로더 (CSS·마크업 불러오고 헤더/타이핑/등장효과/폼 동작 실행)
-- img/ : 이미지 14장
+2026-12-18 2차 수정시안(섹션 스크롤 효과 적용안)을 페이지·섹션별로 나눠 둔 저장소입니다.
+아임웹 코드 위젯에 짧은 로더 코드를 넣으면 섹션이 jsDelivr로 바로 불러와집니다.
+성공사례 페이지는 아임웹에서 직접 만들어서 여기 없습니다. 헤더·푸터·플로팅 버튼도 아임웹 기본 기능을 쓰므로 섹션에 넣지 않았습니다.
 
-## 아임웹 코드 위젯에 붙일 코드
+## 폴더
+- `loader.js` : 코드 위젯이 부르는 로더. 공통 CSS·스크립트를 한 번만 넣고, 섹션 HTML을 불러와 이미지 주소를 맞춰 줍니다.
+- `site.css` : 시안 전체 공통 스타일 (시안 원본 그대로)
+- `br-common.js` : 등장 효과, 화면 맞춤, 섹션 스크롤(PC 1024px 이상), 칼국수집→스타벅스 STEP, 히어로 타이핑 (시안 원본 + 로더용 `window.brRefresh` 한 줄)
+- `sections/페이지/섹션/section.html` : 그 섹션 코드. 옆의 `img/`, `icon/`가 그 섹션 이미지, `preview.jpg`는 완성 기준 캡처
+- `pages/페이지.html` : 페이지 전체 미리보기 (저장소를 내려받아 브라우저로 열기)
+- `test/페이지.html` : 로더 방식 그대로 섹션을 조립한 테스트 페이지
+- `imweb-widget-codes.md` : 섹션별로 코드 위젯에 붙일 코드 (커밋 고정 주소)
+
+## 페이지와 섹션
+| 페이지 | 폴더 | 섹션 |
+|---|---|---|
+| 메인 | `main` | `01-hero`, `02-worry`, `03-strategy`, `04-cases`, `05-solutions`, `06-expert`, `07-process`, `08-reviews`, `09-inquiry` |
+| 회사소개 | `about` | `01-intro`, `02-one-stop`, `03-why`, `04-experts` |
+| 서비스안내 | `service` | `01-scope`, `02-free`, `03-paid`, `04-onestop`, `05-inquiry` |
+| 솔루션 공실·임대수익 개선 | `solution-vacancy` | `01-hero`, `02-worry`, `03-statement`, `04-vacancy-causes`, `05-income-causes`, `06-case`, `07-process`, `08-inquiry` |
+| 솔루션 매각전략 | `solution-sale` | `01-hero`, `02-worry`, `03-statement`, `04-process`, `05-case-nonhyeon`, `06-case-yangjae`, `07-inquiry` |
+| 솔루션 공사서비스 | `solution-construction` | `01-hero`, `02-reality`, `03-b-cost`, `04-statement`, `05-process`, `06-case`, `07-why`, `08-inquiry` |
+| 강의/세미나 | `seminar` | `01-title`, `02-tabs`, `03-board` |
+
+## 아임웹에 넣는 법
+1. 아임웹 섹션 하나에 코드 위젯 하나. 섹션 설정은 위아래 여백 0, 가로 100% 확장.
+2. `imweb-widget-codes.md`에서 그 섹션 코드를 복사해 붙여 넣기. 예:
 ```html
-<div id="br-root"></div>
-<script src="https://cdn.jsdelivr.net/gh/GITHUB아이디/저장소이름@main/buildingrich.js"></script>
+<div data-br="main/01-hero"></div>
+<script src="https://cdn.jsdelivr.net/gh/subideok/buildingrich@커밋/loader.js"></script>
 ```
+3. 아임웹 기본 위젯으로 직접 만든 섹션은 섹션 설정 CSS 클래스에 `br-snap`을 넣어야 섹션 스크롤이 그 섹션에서도 멈춥니다.
+4. 강의/세미나처럼 섹션 스크롤을 빼야 하는 페이지는 그 페이지 첫 코드 위젯의 div에 `data-no-fp`를 붙입니다. (강의/세미나 코드는 이미 붙어 있음)
+5. 섹션 스크롤 자체를 끄려면 `br-common.js`의 `FP_ON`을 false로 바꿔 커밋하고, 위젯 주소의 커밋 번호를 새 번호로 바꿉니다.
 
-## 수정 반영
-jsDelivr는 @main을 최대 12시간 캐시합니다. 바로 반영하려면
-https://purge.jsdelivr.net/gh/GITHUB아이디/저장소이름@main/파일이름 을 열거나,
-릴리스 태그(v1, v2…)를 만들고 @main 대신 @v2 처럼 지정하세요.
+## 고칠 때
+- 파일을 고쳐 커밋하면 새 커밋 번호가 생깁니다. 위젯 주소의 `@커밋`을 새 번호로 바꾸면 바로 반영됩니다. (`@main`은 jsDelivr가 최대 12시간 캐시)
+- 섹션 안 링크는 시안 파일 이름(예: `BR 성공사례.dc.html`)으로 되어 있습니다. 아임웹 실제 주소가 정해지면 바꿔야 합니다.
+
+## 용량
+- 사진·아이콘은 webp로 바꾸고 1920px 넘는 것은 줄였습니다 (10.2MB → 5.7MB). 히어로 영상은 소리 없는 1080p로 다시 인코딩 (2.9MB → 1.1MB).
+- 히어로 영상 포스터 `case-12`는 섹션 폴더에 없어서 예전 저장소의 같은 이름 사진을 썼습니다.

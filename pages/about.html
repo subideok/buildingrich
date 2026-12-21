@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02_회사소개 04_Experts</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- [CSS 시작] 아임웹에서는 이 <style>을 사이트 전체 CSS(헤더 코드)에 한 번만 넣고, 섹션마다 반복하지 않아도 됩니다 -->
+<style>
+body{margin:0;font-family:"Pretendard Variable",Pretendard,sans-serif;}
+
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  
+x-dc{display:none!important}
+html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
+html,body{margin:0;padding:0}a{color:inherit}a:hover{color:inherit}
+
+
+body{margin:0;background:#D9DCE3;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:#0A1330;text-decoration:none}
+a:hover{color:#1F45C9}
+*{box-sizing:border-box}
+input,textarea,button{font-family:inherit}
+@keyframes brBlink{0%{opacity:1}50%{opacity:0}}
+@keyframes brMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brPulse{0%{box-shadow:0 0 0 0 rgba(31,69,201,0.55)}70%{box-shadow:0 0 0 16px rgba(31,69,201,0)}100%{box-shadow:0 0 0 0 rgba(31,69,201,0)}}
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-in] [data-rv]{opacity:1;transform:none}
+[data-bar]{transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .5s}
+[data-in] [data-bar]{transform:scaleX(1)}
+html{scroll-behavior:auto}
+
+#case [data-st]{opacity:.22;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s,box-shadow .4s}
+#case [data-ph]{transition:opacity .5s,transform .5s}
+#case[data-step="0"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="0"] [data-st="0"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="0"] [data-st="0"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="1"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="1"] [data-st="1"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="2"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="2"] [data-st="2"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="3"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="3"]{opacity:1;transform:none}
+#case[data-step="0"] [data-ph="a"],#case[data-step="1"] [data-ph="a"]{opacity:.45;transform:scale(.97)}
+#case[data-step="2"] [data-ph="b"],#case[data-step="3"] [data-ph="b"]{opacity:.45;transform:scale(.97)}
+
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+body{margin:0;background:#0A1330;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}[data-vs]{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-step="0"] [data-vs="0"],[data-step="1"] [data-vs="1"],[data-step="2"] [data-vs="2"]{opacity:1;transform:none;pointer-events:auto}
+[data-ls] [data-ls-bar]{transition:background .4s}[data-ls] [data-ls-h]{transition:color .4s}
+[data-step="0"] [data-ls="0"] [data-ls-bar],[data-step="1"] [data-ls="1"] [data-ls-bar],[data-step="2"] [data-ls="2"] [data-ls-bar]{background:#1F45C9 !important}
+[data-step="0"] [data-ls="0"] [data-ls-h],[data-step="1"] [data-ls="1"] [data-ls-h],[data-step="2"] [data-ls="2"] [data-ls-h]{color:#0A1330 !important}
+[data-step="0"] [data-ls="0"] [data-ls-t],[data-step="1"] [data-ls="1"] [data-ls-t],[data-step="2"] [data-ls="2"] [data-ls-t]{color:#1F45C9 !important}
+
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}
+[data-case]:hover [data-case-img],[data-case]:focus-visible [data-case-img]{transform:scale(1.04)}[data-case]:hover [data-case-arrow],[data-case]:focus-visible [data-case-arrow]{opacity:1 !important;transform:none !important}[data-case]:focus-visible{outline:3px solid #6E93FF;outline-offset:-3px}[data-tl-line]{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .15s}[data-inview] [data-tl-line]{transform:scaleX(1)}[data-rise]{opacity:0;transform:translateY(48px);transition:opacity .5s ease,transform .5s ease}[data-inview] [data-rise]{opacity:1;transform:none}[data-pop]{opacity:0;transform:translateY(36px) scale(0.94);transition-property:opacity,transform;transition-duration:0.7s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}[data-inview] [data-pop]{opacity:1;transform:none}@keyframes br-marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}[data-marquee]{animation:br-marquee 40s linear infinite}@media (prefers-reduced-motion:reduce){[data-tl-line],[data-rise]{transition:none}}
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}html{scroll-behavior:auto}
+</style>
+<!-- [CSS 끝] -->
+</head><body>
+
+<section data-anim="" id="story" data-screen-label="01 Intro" style="position: relative; margin-top: -96px; height: 100vh; min-height: 760px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 170px max(80px, -640px + 50vw) 70px;" data-in="1">
+  <span aria-hidden="true" style="position: absolute; right: -6%; top: -8%; width: 62%; height: 120%; background: linear-gradient(200deg, rgb(220, 232, 255) 0%, rgba(236, 243, 255, 0.6) 45%, rgba(255, 255, 255, 0) 80%); clip-path: polygon(38% 0px, 100% 28%, 100% 100%, 0px 100%, 0px 62%); opacity: 0.9;"></span>
+  <span aria-hidden="true" style="position: absolute; right: 18%; top: 22%; width: 34%; height: 70%; background: linear-gradient(170deg, rgba(201, 216, 255, 0.75) 0%, rgba(236, 243, 255, 0.25) 70%, rgba(255, 255, 255, 0) 100%); clip-path: polygon(50% 0px, 100% 26%, 100% 100%, 0px 100%, 0px 26%);"></span>
+  <span aria-hidden="true" style="position: absolute; left: -8%; bottom: -20%; width: 46%; height: 70%; background: linear-gradient(20deg, rgba(225, 234, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%); clip-path: polygon(0px 30%, 55% 0px, 100% 30%, 100% 100%, 0px 100%);"></span>
+  <div data-fit="" style="position: relative; display: flex; flex-direction: column; zoom: 1;">
+    <div data-rv="" style="transition-delay: 0.1s;"><h1 style="margin: 0px; font-size: 54px; line-height: 1.4; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48);"><strong style="font-weight: 800; color: rgb(31, 69, 201);">빌딩앤리치</strong>는 <strong style="font-weight: 800;">리모델링 · 건축 전문기업 <span style="position: relative; display: inline-block;">경동하우징<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); display: flex; align-items: flex-end; gap: 10px; white-space: nowrap;"><img src="../sections/about/01-intro/img/kd-logo.webp" alt="경동하우징" style="height: 46px; width: auto; display: block; image-rendering: auto;"><span style="font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: rgb(181, 41, 58); line-height: 1; padding-bottom: 5px;">SINCE 1982</span></span></span></strong>이<br>새롭게 런칭한 <strong style="font-weight: 800; color: rgb(31, 69, 201);">건물 가치 개선 서비스</strong>입니다.</h1></div>
+    <div style="margin-top: 64px; display: flex; flex-direction: column;">
+      <p data-rv="" style="align-self: flex-start; margin: 0px; padding-left: 28px; border-left: 1.5px solid rgb(175, 194, 238); font-size: 28px; line-height: 1.6; font-weight: 300; letter-spacing: -0.045em; color: rgb(61, 68, 89); transition-delay: 0.3s;">44년 빌딩 개발 경험을 통해<br><strong style="font-weight: 800;">어떤 공간이 임차인의 선택을 받고,</strong><br><strong style="font-weight: 800;">어떻게 공실을 채우고 임대수익을 높일 수 있는지</strong>에 대한<br>노하우를 가진 전문가 집단입니다.</p>
+      <p data-rv="" style="align-self: flex-end; margin: -28px 0px 0px; padding-right: 28px; border-right: 1.5px solid rgb(175, 194, 238); text-align: right; font-size: 28px; line-height: 1.6; font-weight: 300; letter-spacing: -0.045em; color: rgb(61, 68, 89); transition-delay: 0.45s;">그 노하우를 바탕으로<br><strong style="font-weight: 800; color: rgb(31, 69, 201);">건물 가치 개선 전략을 찾아 실행까지 연결</strong>하는<br><strong style="font-weight: 800;">‘빌딩앤리치’</strong>만의 전문 컨설팅을 제공해드립니다.</p>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="onestop" data-screen-label="02 One-stop" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 0.870221;">
+    <h2 data-rv="" style="margin: 0px 0px 40px; font-size: 56px; line-height: 1.32; font-weight: 400; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;">개선전략부터 설계·시공·임차인 유치까지<br><strong style="font-weight: 800; color: rgb(31, 69, 201);">원스톱 솔루션</strong>으로 진행합니다.</h2>
+    <div style="position: relative; width: 1120px; max-width: 100%; height: 640px;">
+      <svg aria-hidden="true" viewBox="0 0 1120 560" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 560px; overflow: visible;">
+        <defs><linearGradient id="osArc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D7F4" stop-opacity=".9"></stop><stop offset="1" stop-color="#C9D7F4" stop-opacity="0"></stop></linearGradient><marker id="osAh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F45C9"></path></marker></defs>
+        <path d="M120 480 C120 150 330 60 560 60 C790 60 1000 150 1000 480" fill="none" stroke="url(#osArc)" stroke-width="34" stroke-linecap="round"></path>
+        <path d="M560 172 V214" stroke="#1F45C9" stroke-width="2.5"></path>
+        <path d="M430 262 C250 262 186 290 186 352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+        <path d="M560 290 V352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+        <path d="M690 262 C870 262 934 290 934 352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+      </svg>
+      <div data-rv="" style="position: absolute; left: 50%; top: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 26px; padding: 26px 54px; border-radius: 999px; background: linear-gradient(rgb(42, 82, 214) 0%, rgb(22, 54, 168) 100%); box-shadow: rgba(31, 69, 201, 0.35) 0px 24px 50px, rgba(255, 255, 255, 0.25) 0px 1px 0px inset; color: rgb(255, 255, 255); white-space: nowrap;">
+        <img src="../sections/about/02-one-stop/img/logo-mark-white.webp" alt="" style="width: 58px; height: 58px; display: block;">
+        <span aria-hidden="true" style="width: 1px; height: 58px; background: rgba(255, 255, 255, 0.45);"></span>
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 6px;"><strong style="font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -0.04em;">빌딩앤리치</strong><span style="font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.88);">개선전략 수립</span></span>
+      </div>
+      <span data-rv="" style="position: absolute; left: 50%; top: 214px; transform: translateX(-50%); padding: 16px 40px; border-radius: 999px; background: rgb(255, 255, 255); border: 2px solid rgb(201, 215, 244); box-shadow: rgba(10, 19, 48, 0.08) 0px 10px 26px; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; color: rgb(10, 19, 48); white-space: nowrap; transition-delay: 0.25s;"><strong style="font-weight: 800; color: rgb(31, 69, 201);">원스톱</strong> 통합 솔루션</span>
+      <div style="position: absolute; left: 0px; right: 0px; top: 360px; display: grid; grid-template-columns: repeat(3, 300px); justify-content: space-between; padding: 0px 36px;">
+        <div data-rv="" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 20px 24px; border-radius: 24px; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); box-shadow: rgba(10, 19, 48, 0.08) 0px 18px 40px; transition-delay: 0.45s;">
+          <span aria-hidden="true" style="width: 104px; height: 104px; border-radius: 28px; background: linear-gradient(rgb(42, 82, 214) 0%, rgb(22, 54, 168) 100%); box-shadow: rgba(22, 54, 168, 0.28) 0px 14px 28px; display: grid; place-items: center;"><img src="../sections/about/02-one-stop/img/logo-kdi-w.webp" alt="" style="width: auto; height: 58px; object-fit: contain; display: block;"></span>
+          <strong style="font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">KDI 건축사사무소</strong>
+          <span style="align-self: stretch; height: 1px; background: rgb(225, 231, 243);"></span>
+          <span style="font-size: 20px; font-weight: 600; color: rgb(61, 68, 89);">건축 설계</span>
+        </div>
+        <div data-rv="" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 20px 24px; border-radius: 24px; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); box-shadow: rgba(10, 19, 48, 0.08) 0px 18px 40px; transition-delay: 0.55s;">
+          <span aria-hidden="true" style="width: 104px; height: 104px; border-radius: 28px; background: linear-gradient(rgb(42, 82, 214) 0%, rgb(22, 54, 168) 100%); box-shadow: rgba(22, 54, 168, 0.28) 0px 14px 28px; display: grid; place-items: center;"><img src="../sections/about/02-one-stop/img/logo-kdh-w.webp" alt="" style="width: 80px; height: auto; object-fit: contain; display: block;"></span>
+          <strong style="font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">경동하우징</strong>
+          <span style="align-self: stretch; height: 1px; background: rgb(225, 231, 243);"></span>
+          <span style="font-size: 20px; font-weight: 600; color: rgb(61, 68, 89);">시공</span>
+        </div>
+        <div data-rv="" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 20px 24px; border-radius: 24px; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); box-shadow: rgba(10, 19, 48, 0.08) 0px 18px 40px; transition-delay: 0.65s;">
+          <span aria-hidden="true" style="width: 104px; height: 104px; border-radius: 28px; background: linear-gradient(rgb(42, 82, 214) 0%, rgb(22, 54, 168) 100%); box-shadow: rgba(22, 54, 168, 0.28) 0px 14px 28px; display: grid; place-items: center;"><img src="../sections/about/02-one-stop/img/logo-kdr-w.webp" alt="" style="width: 76px; height: auto; object-fit: contain; display: block;"></span>
+          <strong style="font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">KDR 중개법인</strong>
+          <span style="align-self: stretch; height: 1px; background: rgb(225, 231, 243);"></span>
+          <span style="font-size: 20px; font-weight: 600; color: rgb(61, 68, 89);">임차인 유치·중개</span>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="why" data-screen-label="03 Why" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(10, 19, 48); padding: 120px max(80px, -640px + 50vw) 64px;" data-in="1">
+  <span aria-hidden="true" style="position: absolute; inset: 0px; background: radial-gradient(55% 60% at 50% 100%, rgba(31, 69, 201, 0.3) 0%, rgba(31, 69, 201, 0) 70%);"></span>
+  <div data-fit="" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; zoom: 1;">
+    <h2 data-rv="" style="margin: 0px; font-size: 84px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: rgb(255, 255, 255);">WHY BUILDING &amp; RICH</h2>
+    <p data-rv="" style="margin: 36px 0px 0px; font-size: 28px; line-height: 1.6; font-weight: 400; letter-spacing: -0.035em; color: rgb(255, 255, 255); transition-delay: 0.15s;"><strong style="font-weight: 800;">1,100건 이상의 성공사례 데이터</strong>를 바탕으로,<br><strong style="font-weight: 800;">투자자의 수익 실현이 가능한 실패없는 빌딩투자 솔루션을 제공</strong>합니다.</p>
+    <ul style="list-style: none; margin: 72px 0px 0px; padding: 0px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 28px;">
+      <li data-rv="" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 290px; padding: 40px 24px; border-radius: 28px; background: linear-gradient(rgba(110, 147, 255, 0.18) 0%, rgba(110, 147, 255, 0.05) 100%); border: 1px solid rgba(157, 184, 255, 0.3); transition-delay: 0.3s;">
+        <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: rgb(255, 255, 255);">기업신용등급</span><span aria-hidden="true" style="width: 32px; height: 2px; margin: 22px 0px 28px; border-radius: 2px; background: rgb(110, 147, 255);"></span><span style="font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255);">AA</span>
+      </li>
+      <li data-rv="" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 290px; padding: 40px 24px; border-radius: 28px; background: linear-gradient(rgba(110, 147, 255, 0.18) 0%, rgba(110, 147, 255, 0.05) 100%); border: 1px solid rgba(157, 184, 255, 0.3); transition-delay: 0.42s;">
+        <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: rgb(255, 255, 255);">프로젝트 수</span><span aria-hidden="true" style="width: 32px; height: 2px; margin: 22px 0px 28px; border-radius: 2px; background: rgb(110, 147, 255);"></span><span style="font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; color: rgb(255, 255, 255); white-space: nowrap;">1,100<small style="font-size: 42px; font-weight: 800; color: rgb(110, 147, 255); margin-left: 6px;">건+</small></span>
+      </li>
+      <li data-rv="" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 290px; padding: 40px 24px; border-radius: 28px; background: linear-gradient(rgba(110, 147, 255, 0.18) 0%, rgba(110, 147, 255, 0.05) 100%); border: 1px solid rgba(157, 184, 255, 0.3); transition-delay: 0.54s;">
+        <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: rgb(255, 255, 255); white-space: nowrap;">개선 전략·설계·시공·임차 완성까지</span><span aria-hidden="true" style="width: 32px; height: 2px; margin: 22px 0px 28px; border-radius: 2px; background: rgb(110, 147, 255);"></span><span style="font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; color: rgb(255, 255, 255); white-space: nowrap;">원스톱 <span style="color: rgb(110, 147, 255);">서비스</span></span>
+      </li>
+    </ul>
+  </div></section>
+
+
+<section data-anim="" id="experts" data-screen-label="04 Experts" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; background: rgb(255, 255, 255); padding: 118px 0px 48px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 0.986308;">
+    <div data-rv="" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; margin-bottom: 88px;">
+      <span style="font-size: 17px; font-weight: 800; letter-spacing: 0.12em; color: rgb(31, 69, 201);">EXPERTS</span>
+      <h2 style="margin: 0px; font-size: 58px; line-height: 1.28; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48);">내 건물을 함께 볼<br><strong style="font-weight: 800;">전문가를 소개합니다</strong></h2>
+    </div>
+    <div style="width: 100%; box-sizing: border-box; padding: 0px max(40px, -700px + 50vw); display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 24px;">
+      
+        <article data-rv="" style="display: flex; flex-direction: column; gap: 26px; transition-delay: 0.15s;">
+          <div style="position: relative; height: 200px; border-radius: 999px; background: linear-gradient(rgb(226, 233, 246) 0%, rgb(237, 241, 249) 55%, rgb(250, 251, 254) 100%); border: 1px solid rgb(228, 233, 243); overflow: hidden;">
+            <div style="position: absolute; left: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 1; max-width: 44%;">
+              <span style="font-size: 15px; font-weight: 700; color: rgb(61, 68, 89); white-space: nowrap;"><span class="sc-interp">중개 · 세무 전문</span></span>
+              <span style="font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em; color: rgb(31, 69, 201); word-break: keep-all;"><span class="sc-interp">유현우 대표</span></span>
+            </div>
+            
+              <img src="../sections/about/04-experts/img/expert-yoo-hq.webp" alt="유현우 대표" style="position: absolute; right: 12px; bottom: 0px; height: 150px; width: auto; display: block;">
+            
+            
+          </div>
+          <ul style="list-style: none; margin: 0px; padding: 0px 8px; display: flex; flex-direction: column; gap: 10px;">
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">부동산 중개 경력 14년</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">부동산 중개 및 통합 컨설팅 380여 건 진행</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">입지 · 법규 분석 기반 실전형 부동산 전문가</span></li>
+            
+          </ul>
+        </article>
+      
+        <article data-rv="" style="display: flex; flex-direction: column; gap: 26px; transition-delay: 0.27s;">
+          <div style="position: relative; height: 200px; border-radius: 999px; background: linear-gradient(rgb(226, 233, 246) 0%, rgb(237, 241, 249) 55%, rgb(250, 251, 254) 100%); border: 1px solid rgb(228, 233, 243); overflow: hidden;">
+            <div style="position: absolute; left: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 1; max-width: 44%;">
+              <span style="font-size: 15px; font-weight: 700; color: rgb(61, 68, 89); white-space: nowrap;"><span class="sc-interp">세무 전문가</span></span>
+              <span style="font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em; color: rgb(31, 69, 201); word-break: keep-all;"><span class="sc-interp">양도용 대표</span></span>
+            </div>
+            
+              <img src="../sections/about/04-experts/img/expert-yang-hq.webp" alt="양도용 대표" style="position: absolute; right: 12px; bottom: 0px; height: 150px; width: auto; display: block;">
+            
+            
+          </div>
+          <ul style="list-style: none; margin: 0px; padding: 0px 8px; display: flex; flex-direction: column; gap: 10px;">
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">서강대학교 경영학과 졸업</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">한국인터넷진흥원 전문상담위원</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">중구지방국세청 동고양세무서 납세자보호위원</span></li>
+            
+          </ul>
+        </article>
+      
+        <article data-rv="" style="display: flex; flex-direction: column; gap: 26px; transition-delay: 0.39s;">
+          <div style="position: relative; height: 200px; border-radius: 999px; background: linear-gradient(rgb(226, 233, 246) 0%, rgb(237, 241, 249) 55%, rgb(250, 251, 254) 100%); border: 1px solid rgb(228, 233, 243); overflow: hidden;">
+            <div style="position: absolute; left: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 1; max-width: 44%;">
+              <span style="font-size: 15px; font-weight: 700; color: rgb(61, 68, 89); white-space: nowrap;"><span class="sc-interp">설계 전문가</span></span>
+              <span style="font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em; color: rgb(31, 69, 201); word-break: keep-all;"><span class="sc-interp">류정민 대표</span></span>
+            </div>
+            
+              <img src="../sections/about/04-experts/img/expert-ryu-hq.webp" alt="류정민 대표" style="position: absolute; right: 12px; bottom: 0px; height: 150px; width: auto; display: block;">
+            
+            
+          </div>
+          <ul style="list-style: none; margin: 0px; padding: 0px 8px; display: flex; flex-direction: column; gap: 10px;">
+            
+          </ul>
+        </article>
+      
+        <article data-rv="" style="display: flex; flex-direction: column; gap: 26px; transition-delay: 0.51s;">
+          <div style="position: relative; height: 200px; border-radius: 999px; background: linear-gradient(rgb(226, 233, 246) 0%, rgb(237, 241, 249) 55%, rgb(250, 251, 254) 100%); border: 1px solid rgb(228, 233, 243); overflow: hidden;">
+            <div style="position: absolute; left: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 1; max-width: 44%;">
+              <span style="font-size: 15px; font-weight: 700; color: rgb(61, 68, 89); white-space: nowrap;"><span class="sc-interp">부동산 전문가</span></span>
+              <span style="font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.04em; color: rgb(31, 69, 201); word-break: keep-all;"><span class="sc-interp">정상철 본부장</span></span>
+            </div>
+            
+              <img src="../sections/about/04-experts/img/expert-jung-hq.webp" alt="정상철 본부장" style="position: absolute; right: 12px; bottom: 0px; height: 150px; width: auto; display: block;">
+            
+            
+          </div>
+          <ul style="list-style: none; margin: 0px; padding: 0px 8px; display: flex; flex-direction: column; gap: 10px;">
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">도시계획학 석사</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">밸류업 컨설팅 200여 건 진행</span></li>
+            
+              <li data-li="" style="display: flex; gap: 9px; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 10px; width: 5px; height: 5px; border-radius: 50%; background: rgb(31, 69, 201);"></span><span class="sc-interp">부동산 · 빌딩 밸류업 관련 강사</span></li>
+            
+          </ul>
+        </article>
+      
+    </div>
+    <div data-rv="" style="width: 100%; margin-top: max(64px, -960px + 100vh); transition-delay: 0.5s;">
+      <div style="max-width: 1280px; margin: 0px auto 34px; padding: 0px 80px; box-sizing: border-box; display: flex; align-items: center; gap: 24px;"><span style="flex: 1 1 0%; height: 1px; background: rgb(230, 233, 240);"></span><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.22em; color: rgb(90, 97, 119);">PARTNERS</span><span style="flex: 1 1 0%; height: 1px; background: rgb(230, 233, 240);"></span></div>
+      <div style="overflow: hidden; width: 100%;">
+        <div data-marquee="" style="display: flex; align-items: center; gap: 120px; width: max-content; padding-right: 120px;">
+        <span role="img" aria-label="원빌딩부동산중개" style="flex: 0 0 auto; display: block; width: 200px; height: 30px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-6.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="RE/MAX" style="flex: 0 0 auto; display: block; width: 182px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-7.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="BSN" style="flex: 0 0 auto; display: block; width: 103px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-8.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="리얼티코리아" style="flex: 0 0 auto; display: block; width: 200px; height: 21px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-9.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="와이지부동산중개법인" style="flex: 0 0 auto; display: block; width: 200px; height: 32px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-1.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="제네시스에셋" style="flex: 0 0 auto; display: block; width: 167px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-2.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="KPEC" style="flex: 0 0 auto; display: block; width: 102px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-3.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="FASTFIVE" style="flex: 0 0 auto; display: block; width: 198px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-4.webp&quot;) center center / contain no-repeat;"></span>
+        <span role="img" aria-label="21GRAM GROUP" style="flex: 0 0 auto; display: block; width: 200px; height: 28px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-5.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 200px; height: 30px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-6.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 182px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-7.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 103px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-8.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 200px; height: 21px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-9.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 200px; height: 32px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-1.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 167px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-2.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 102px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-3.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 198px; height: 34px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-4.webp&quot;) center center / contain no-repeat;"></span>
+        <span aria-hidden="true" style="flex: 0 0 auto; display: block; width: 200px; height: 28px; background: rgb(10, 19, 48); opacity: 0.82; mask: url(&quot;../sections/about/04-experts/img/partner-5.webp&quot;) center center / contain no-repeat;"></span>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+<script>
+/* 빌딩앤리치 공통 스크립트 (아임웹: 환경설정 > SEO/헤더설정 > Body 코드에 <script>로 한 번만 넣기)
+   1) 등장 애니메이션: data-anim 이 붙은 섹션이 화면에 들어오면 data-in="1" 을 붙임
+   2) 화면 맞춤: data-fit 영역이 섹션 높이보다 크면 비율을 줄여서 한 화면에 들어가게 함
+   3) 섹션 스크롤(풀페이지): PC(1024px 이상)에서 휠 한 번에 한 섹션씩 이동
+      - 성공사례, 강의/세미나 페이지는 NO_FP_PATHS 에 주소를 넣어서 제외
+*/
+(function () {
+  if (window.__brCommon) return; window.__brCommon = 1;
+
+  /* ===== 설정 ===== */
+  var FP_ON = true;                       // 섹션 스크롤 쓰지 않으면 false (추가금 미선택 시)
+  var NO_FP_PATHS = ['/case', '/edu'];    // 섹션 스크롤 뺄 페이지 주소(아임웹 실제 URL로 바꾸기). 하위 주소까지 포함
+  var SNAP_SELECTOR = 'section[data-screen-label], .br-snap'; // 멈출 위치. 아임웹 기본 위젯 섹션은 섹션 설정의 CSS 클래스에 br-snap 추가
+  var HEADER_OFFSET = 0;                  // 고정 헤더 때문에 가려지면 헤더 높이(px) 입력
+
+  var path = location.pathname.replace(/\/+$/, '') || '/';
+  var noFp = !FP_ON || NO_FP_PATHS.some(function (p) { return path === p || path.indexOf(p + '/') === 0; }) || document.querySelector('[data-no-fp]');
+
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (w) {
+      var s = w.closest('[data-fit-box]') || w.closest('section'); if (!s) return;
+      w.style.zoom = 1;
+      var cs = getComputedStyle(s);
+      var av = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var z = 1;
+      for (var i = 0; i < 6; i++) {
+        var h = w.getBoundingClientRect().height; if (h <= av + 1) break;
+        z = Math.max(0.6, z * av / h * 0.995); w.style.zoom = String(z); if (z <= 0.6) break;
+      }
+    });
+  }
+  function anim() {
+    var els = document.querySelectorAll('[data-anim]:not([data-in])');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.setAttribute('data-in', '1'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute('data-in', '1'); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  function refresh() { fit(); anim(); steps(); typing(); setTimeout(fit, 300); setTimeout(function () { fit(); anim(); }, 900); setTimeout(fit, 2000); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+  /* 스크롤 단계 섹션(메인 칼국수집→스타벅스): 스크롤 위치에 따라 STEP 1~3 강조 */
+  function steps() {
+    document.querySelectorAll('[data-fp-steps]').forEach(function (sec) {
+      var vh = window.innerHeight, n = Math.max(1, Math.round(sec.offsetHeight / vh));
+      var i = Math.floor((-sec.getBoundingClientRect().top + vh * 0.5) / vh);
+      i = Math.max(0, Math.min(n - 1, i)); if (sec.getAttribute('data-step') !== String(i)) sec.setAttribute('data-step', i);
+    });
+  }
+  window.addEventListener('scroll', steps, { passive: true }); window.addEventListener('resize', steps);
+  /* 메인 히어로 타이핑 효과: data-br-type 글자를 한 글자씩 썼다 지웠다 반복 */
+  function typing() {
+    document.querySelectorAll('[data-br-type]').forEach(function (el) {
+      if (el.__typing) return; el.__typing = 1;
+      var full = el.getAttribute('data-br-type'), tn = el.firstChild;
+      if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
+      var n = 0, L = full.length;
+      tn.nodeValue = '';
+      function tick(dir) {
+        n += dir; tn.nodeValue = full.slice(0, n);
+        if (dir > 0 && n >= L) setTimeout(function () { tick(-1); }, 2200);
+        else if (dir < 0 && n <= 0) setTimeout(function () { tick(1); }, 600);
+        else setTimeout(function () { tick(dir); }, dir > 0 ? 140 : 60);
+      }
+      setTimeout(function () { tick(1); }, 700);
+    });
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', refresh);
+  if (document.readyState !== 'loading') refresh(); else document.addEventListener('DOMContentLoaded', refresh);
+
+  if (noFp) return;
+  var lockEnd = 0, lastW = 0, after = false;
+  function secs() { return Array.prototype.filter.call(document.querySelectorAll(SNAP_SELECTOR), function (s) { return !(s.parentElement && s.parentElement.closest(SNAP_SELECTOR)) && s.offsetHeight > 150; }); }
+  function go(t) {
+    var y0 = window.scrollY, d = t - y0, T = 760, t0 = performance.now(); lockEnd = Date.now() + T;
+    var ez = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    (function step(now) { var k = Math.min(1, (now - t0) / T); window.scrollTo(0, y0 + d * ez(k)); if (k < 1) requestAnimationFrame(step); else after = true; })(performance.now());
+  }
+  function points() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ps = secs().map(function (s) { return Math.round(s.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET); }).concat(Array.prototype.map.call(document.querySelectorAll('[data-fp-step]'), function (m) { return Math.round(m.getBoundingClientRect().top + window.scrollY); })).filter(function (p) { return p < max - 2; });
+    ps.push(max); return Array.from(new Set(ps)).sort(function (a, b) { return a - b; });
+  }
+  function move(dir, e) {
+    var y = window.scrollY, vh = window.innerHeight;
+    var cur = secs().find(function (s) { var r = s.getBoundingClientRect(); return r.top <= 2 + HEADER_OFFSET && r.bottom > 2; });
+    if (cur && cur.offsetHeight > vh + 4 && !cur.hasAttribute('data-fp-steps')) { var r = cur.getBoundingClientRect(); if (dir > 0 && r.bottom > vh + 4) return false; if (dir < 0 && r.top < -4) return false; }
+    var ps = points(); var t = dir > 0 ? ps.find(function (p) { return p > y + 4; }) : ps.slice().reverse().find(function (p) { return p < y - 4; });
+    if (t == null) return false; if (e) e.preventDefault(); go(t); return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || window.innerWidth < 1024 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var now = Date.now(), gap = now - lastW; lastW = now;
+    if (now < lockEnd) { e.preventDefault(); return; }
+    if (after && gap < 180) { e.preventDefault(); return; }
+    after = false; var dir = Math.sign(e.deltaY); if (!dir) return; move(dir, e);
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    var tg = e.target && e.target.tagName; if (/INPUT|TEXTAREA|SELECT/.test(tg || '') || window.innerWidth < 1024) return;
+    var k = e.key; var dir = (k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir) return; if (Date.now() < lockEnd) { e.preventDefault(); return; } move(dir, e);
+  });
+})();
+
+</script>
+</body></html>

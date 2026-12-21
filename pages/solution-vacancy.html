@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04_솔루션_공실임대수익개선 08_Inquiry</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- [CSS 시작] 아임웹에서는 이 <style>을 사이트 전체 CSS(헤더 코드)에 한 번만 넣고, 섹션마다 반복하지 않아도 됩니다 -->
+<style>
+body{margin:0;font-family:"Pretendard Variable",Pretendard,sans-serif;}
+
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  
+x-dc{display:none!important}
+html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
+html,body{margin:0;padding:0}a{color:inherit}a:hover{color:inherit}
+
+
+body{margin:0;background:#D9DCE3;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:#0A1330;text-decoration:none}
+a:hover{color:#1F45C9}
+*{box-sizing:border-box}
+input,textarea,button{font-family:inherit}
+@keyframes brBlink{0%{opacity:1}50%{opacity:0}}
+@keyframes brMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brPulse{0%{box-shadow:0 0 0 0 rgba(31,69,201,0.55)}70%{box-shadow:0 0 0 16px rgba(31,69,201,0)}100%{box-shadow:0 0 0 0 rgba(31,69,201,0)}}
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-in] [data-rv]{opacity:1;transform:none}
+[data-bar]{transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .5s}
+[data-in] [data-bar]{transform:scaleX(1)}
+html{scroll-behavior:auto}
+
+#case [data-st]{opacity:.22;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s,box-shadow .4s}
+#case [data-ph]{transition:opacity .5s,transform .5s}
+#case[data-step="0"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="0"] [data-st="0"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="0"] [data-st="0"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="1"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="1"] [data-st="1"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="2"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="2"] [data-st="2"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="3"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="3"]{opacity:1;transform:none}
+#case[data-step="0"] [data-ph="a"],#case[data-step="1"] [data-ph="a"]{opacity:.45;transform:scale(.97)}
+#case[data-step="2"] [data-ph="b"],#case[data-step="3"] [data-ph="b"]{opacity:.45;transform:scale(.97)}
+
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+body{margin:0;background:#0A1330;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}[data-vs]{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-step="0"] [data-vs="0"],[data-step="1"] [data-vs="1"],[data-step="2"] [data-vs="2"]{opacity:1;transform:none;pointer-events:auto}
+[data-ls] [data-ls-bar]{transition:background .4s}[data-ls] [data-ls-h]{transition:color .4s}
+[data-step="0"] [data-ls="0"] [data-ls-bar],[data-step="1"] [data-ls="1"] [data-ls-bar],[data-step="2"] [data-ls="2"] [data-ls-bar]{background:#1F45C9 !important}
+[data-step="0"] [data-ls="0"] [data-ls-h],[data-step="1"] [data-ls="1"] [data-ls-h],[data-step="2"] [data-ls="2"] [data-ls-h]{color:#0A1330 !important}
+[data-step="0"] [data-ls="0"] [data-ls-t],[data-step="1"] [data-ls="1"] [data-ls-t],[data-step="2"] [data-ls="2"] [data-ls-t]{color:#1F45C9 !important}
+
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}
+[data-case]:hover [data-case-img],[data-case]:focus-visible [data-case-img]{transform:scale(1.04)}[data-case]:hover [data-case-arrow],[data-case]:focus-visible [data-case-arrow]{opacity:1 !important;transform:none !important}[data-case]:focus-visible{outline:3px solid #6E93FF;outline-offset:-3px}[data-tl-line]{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .15s}[data-inview] [data-tl-line]{transform:scaleX(1)}[data-rise]{opacity:0;transform:translateY(48px);transition:opacity .5s ease,transform .5s ease}[data-inview] [data-rise]{opacity:1;transform:none}[data-pop]{opacity:0;transform:translateY(36px) scale(0.94);transition-property:opacity,transform;transition-duration:0.7s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}[data-inview] [data-pop]{opacity:1;transform:none}@keyframes br-marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}[data-marquee]{animation:br-marquee 40s linear infinite}@media (prefers-reduced-motion:reduce){[data-tl-line],[data-rise]{transition:none}}
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}html{scroll-behavior:auto}
+body{margin:0;background:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}html{scroll-behavior:auto}button{font:inherit}
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}
+[data-reveal]{opacity:0;transform:translateY(40px);transition-property:opacity,transform;transition-duration:0.8s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}[data-inview] [data-reveal]{opacity:1;transform:none}[data-type]{opacity:0;white-space:pre;transition:opacity .05s}[data-inview]>[data-type]{opacity:1}
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+body{margin:0;background:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}a{color:#0A1330;text-decoration:none}a:hover{color:#1F45C9}*{box-sizing:border-box}html{scroll-behavior:auto}button,input,select,textarea{font-family:inherit}[data-vs]{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-vs] [data-vs-sol]{opacity:0;transform:translateY(24px);transition:opacity .6s ease .2s,transform .6s cubic-bezier(.2,.7,.2,1) .2s}
+[data-step="0"] [data-vs="0"],[data-step="1"] [data-vs="1"],[data-step="2"] [data-vs="2"]{opacity:1;transform:none;pointer-events:auto}
+[data-step="0"] [data-vs="0"] [data-vs-sol],[data-step="1"] [data-vs="1"] [data-vs-sol],[data-step="2"] [data-vs="2"] [data-vs-sol]{opacity:1;transform:none}
+[data-ls]{transition:border-color .4s,box-shadow .4s,transform .4s}[data-ls] [data-ls-h],[data-ls] [data-ls-t]{transition:color .4s}[data-ls] [data-ls-ic]{transition:background .4s}[data-ls] [data-ls-ic] img{filter:grayscale(1);opacity:.5;transition:filter .4s,opacity .4s}[data-step="0"] [data-ls="0"] [data-ls-ic] img,[data-step="1"] [data-ls="1"] [data-ls-ic] img,[data-step="2"] [data-ls="2"] [data-ls-ic] img{filter:none;opacity:1}
+[data-step="0"] [data-ls="0"],[data-step="1"] [data-ls="1"],[data-step="2"] [data-ls="2"]{border-color:#1F45C9 !important;box-shadow:0 18px 40px rgba(31,69,201,0.16);transform:translateX(8px)}
+[data-step="0"] [data-ls="0"] [data-ls-h],[data-step="1"] [data-ls="1"] [data-ls-h],[data-step="2"] [data-ls="2"] [data-ls-h]{color:#0A1330 !important}
+[data-step="0"] [data-ls="0"] [data-ls-t],[data-step="1"] [data-ls="1"] [data-ls-t],[data-step="2"] [data-ls="2"] [data-ls-t]{color:#1F45C9 !important}
+[data-step="0"] [data-ls="0"] [data-ls-ic],[data-step="1"] [data-ls="1"] [data-ls-ic],[data-step="2"] [data-ls="2"] [data-ls-ic]{background:#E3EAFF !important}
+@keyframes brFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}[data-in] [data-rv]{opacity:1;transform:none}[data-bar]{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}[data-in] [data-bar]{transform:scaleX(1)}
+@keyframes brPulse{0%{box-shadow:0 0 0 0 rgba(31,69,201,0.55)}70%{box-shadow:0 0 0 16px rgba(31,69,201,0)}100%{box-shadow:0 0 0 0 rgba(31,69,201,0)}}[data-reveal]{opacity:0;transform:translateY(40px);transition-property:opacity,transform;transition-duration:0.8s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}[data-inview] [data-reveal]{opacity:1;transform:none}
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+</style>
+<!-- [CSS 끝] -->
+</head><body>
+
+<section data-anim="" data-screen-label="01 Hero" style="position: relative; margin-top: -96px; height: 72vh; min-height: 600px; max-height: 760px; overflow: hidden; background: rgb(10, 19, 48);" data-in="1">
+  <img src="../sections/solution-vacancy/01-hero/img/vac-hero-hq.webp" alt="삼성동 · 임대수익을 개선한 근린생활시설" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
+  <div style="position: absolute; inset: 0px; background: linear-gradient(rgba(10, 19, 48, 0.45) 0%, rgba(10, 19, 48, 0.15) 18%, rgba(10, 19, 48, 0.35) 45%, rgba(10, 19, 48, 0.82) 78%, rgb(10, 19, 48) 96%);"></div>
+  <div style="position: absolute; inset: 0px; background: linear-gradient(90deg, rgba(10, 19, 48, 0.6) 0%, rgba(10, 19, 48, 0.28) 45%, rgba(10, 19, 48, 0) 70%);"></div>
+  <div style="position: absolute; inset: 96px 0px 0px; padding: 0px max(80px, -640px + 50vw) 56px; display: flex; align-items: center;">
+    <div style="display: flex; flex-direction: column; gap: 28px;">
+      <span data-rv="" style="display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.9); text-shadow: rgba(5, 9, 22, 0.55) 0px 2px 14px;">빌딩 솔루션 <span style="color: rgba(255, 255, 255, 0.5);">/</span> <strong style="font-weight: 800; color: rgb(255, 255, 255);">공실 임대수익 개선</strong></span>
+      <h1 data-rv="" style="margin: 0px; font-size: 80px; line-height: 1.2; font-weight: 300; letter-spacing: -0.05em; color: rgb(255, 255, 255); transition-delay: 0.12s;">공실은 줄이고,<br><strong style="font-weight: 800;">임대수익은 높이고 싶으신가요?</strong></h1>
+      <p data-rv="" style="margin: 0px; font-size: 28px; line-height: 1.5; font-weight: 500; letter-spacing: -0.025em; color: rgb(255, 255, 255); transition-delay: 0.24s;">건물과 상권을 살펴, 내 건물에 맞는 개선안을 제안합니다.</p>
+      <a data-rv="" href="#free" class="scp4" style="margin-top: 14px; align-self: flex-start; display: flex; align-items: center; gap: 14px; height: 76px; padding: 0px 38px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 23px; font-weight: 800; letter-spacing: -0.02em; box-shadow: rgba(31, 69, 201, 0.45) 0px 16px 40px; animation: 2.6s ease-out 0s infinite normal none running brPulse; transition-delay: 0.36s;">내 건물 무료 진단 받기 <span aria-hidden="true">→</span></a>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="worry" data-screen-label="02 Worry" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 28px; align-items: stretch; zoom: 1;">
+    <div style="display: flex; flex-direction: column; gap: 30px; padding: 44px 40px 46px; border-radius: 28px; background: rgb(243, 245, 249);">
+      <div data-rv="" style="display: flex; align-items: center; gap: 18px;"><span style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 24px; font-weight: 800;">01</span><h2 style="margin: 0px; font-size: 40px; line-height: 1.25; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">임대가 계속 안 나가시나요?</h2></div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <p data-rv="" style="transition-delay: 0.15s; margin: 0px; align-self: flex-start; border-radius: 22px 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“부동산에 다 내놓고 월세도 내렸는데 안 나가요.”</p>
+        <p data-rv="" style="transition-delay: 0.27s; margin: 0px; align-self: flex-end; border-radius: 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“1층만 겨우 나가고 위층은 계속 비었어요.”</p>
+        <p data-rv="" style="transition-delay: 0.39s; margin: 0px; align-self: flex-start; border-radius: 22px 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“경기가 안좋은건지, 상권이 죽은건지, 우리 건물이 문제인지 모르겠어요.”</p>
+        <p data-rv="" style="transition-delay: 0.51s; margin: 0px; align-self: flex-end; border-radius: 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“통임대로 들어올 임차인을 찾고싶은데 하늘의 별따기네요.”</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 30px; padding: 44px 40px 46px; border-radius: 28px; background: rgb(243, 245, 249);">
+      <div data-rv="" style="transition-delay: 0.1s; display: flex; align-items: center; gap: 18px;"><span style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 24px; font-weight: 800;">02</span><h2 style="margin: 0px; font-size: 40px; line-height: 1.25; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">월세 수익이 낮으신가요?</h2></div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <p data-rv="" style="transition-delay: 0.25s; margin: 0px; align-self: flex-start; border-radius: 22px 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“오랫동안 계신 임차인분들이라 월세를 제대로 올리지 못했어요.”</p>
+        <p data-rv="" style="transition-delay: 0.37s; margin: 0px; align-self: flex-end; border-radius: 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“큰 돈 들여 고쳐도 월세가 그대로면 굳이 고칠 필요가 있나요?”</p>
+        <p data-rv="" style="transition-delay: 0.49s; margin: 0px; align-self: flex-start; border-radius: 22px 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“대출 금리가 올라서, 매달 이자 내면 남는게 없어요.”</p>
+        <p data-rv="" style="transition-delay: 0.61s; margin: 0px; align-self: flex-end; border-radius: 22px 22px 6px; max-width: 94%; background: rgb(255, 255, 255); padding: 20px 28px; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -0.03em; color: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.06) 0px 6px 20px;">“오래 된 건물이라 월세 받으면 수리비로 다 나가요.”</p>
+      </div>
+    </div>
+  </div></section>
+
+
+<section data-anim="" data-screen-label="03 Statement" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: linear-gradient(135deg, rgb(244, 247, 255) 0%, rgb(226, 234, 255) 100%); padding: 120px max(80px, -640px + 50vw) 64px;" data-in="1">
+  <span aria-hidden="true" style="position: absolute; inset: 0px; background-image: linear-gradient(rgba(31, 69, 201, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 69, 201, 0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 80% at 72% 50%, rgb(0, 0, 0) 0%, transparent 75%);"></span>
+  <div data-fit="" style="position: relative; display: grid; grid-template-columns: minmax(0px, 1.05fr) minmax(0px, 0.95fr); gap: 40px; align-items: center; zoom: 1;">
+    <div style="display: flex; flex-direction: column; gap: 30px;">
+      <p data-rv="" style="margin: 0px; font-size: 50px; line-height: 1.35; font-weight: 400; letter-spacing: -0.05em; color: rgb(61, 68, 89); transition-delay: 0.15s;">공실을 해결하고<br>임대수익을 높이려면</p>
+      <p data-rv="" style="margin: 0px; font-size: 92px; line-height: 1.16; font-weight: 800; letter-spacing: -0.055em; color: rgb(10, 19, 48); transition-delay: 0.35s;"><span style="position: relative; display: inline-block; z-index: 0;"><span data-bar="" aria-hidden="true" style="position: absolute; left: 0px; right: 0px; bottom: 10px; height: 36%; background: rgb(110, 147, 255); opacity: 0.55; border-radius: 4px; z-index: -1; transition-delay: 0.9s;"></span>문제 원인</span>부터<br>찾아야 합니다.</p>
+    </div>
+    <div data-rv="" style="position: relative; display: grid; place-items: center; transition-delay: 0.25s;">
+      <span aria-hidden="true" style="position: absolute; width: 88%; aspect-ratio: 1 / 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0) 70%);"></span>
+      <span aria-hidden="true" style="position: absolute; width: 76%; aspect-ratio: 1 / 1; border-radius: 50%; border: 1.5px dashed rgba(31, 69, 201, 0.25);"></span>
+      <img src="../sections/solution-vacancy/03-statement/img/mag_building.webp" alt="" aria-hidden="true" style="position: relative; width: min(520px, 100%); height: auto; display: block; animation: 6s ease-in-out 0s infinite normal none running brFloat; filter: drop-shadow(rgba(31, 69, 201, 0.22) 0px 30px 40px);">
+    </div>
+  </div></section>
+
+
+<section data-anim="" data-fp-steps="" data-step="0" id="causes" data-screen-label="04 Vacancy causes" style="position: relative; height: 300vh; background: rgb(243, 245, 249);" data-in="1">
+  <span data-fp-step="" aria-hidden="true" style="position: absolute; left: 0px; top: 0vh; width: 1px; height: 1px;"></span><span data-fp-step="" aria-hidden="true" style="position: absolute; left: 0px; top: 100vh; width: 1px; height: 1px;"></span><span data-fp-step="" aria-hidden="true" style="position: absolute; left: 0px; top: 200vh; width: 1px; height: 1px;"></span>
+  <div data-fit-box="" style="position: sticky; top: 0px; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 120px max(80px, -640px + 50vw) 96px;">
+    <div data-fit="" style="zoom: 0.971758;">
+      <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 84px;">
+        <span data-rv="" style="padding: 10px 22px; border-radius: 999px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 18px; font-weight: 800;">원인별 맞춤 솔루션</span>
+        <h2 data-rv="" style="margin: 20px 0px 0px; font-size: 56px; line-height: 1.3; font-weight: 400; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center; transition-delay: 0.1s;"><strong style="font-weight: 800;">공실 원인</strong>에 따라, <strong style="font-weight: 800;">해결 방법</strong>이 달라집니다.</h2>
+      </div>
+      <div data-rv="" style="display: grid; grid-template-columns: minmax(0px, 1fr) 64px minmax(0px, 1fr); gap: 0px; align-items: center; transition-delay: 0.2s;">
+        <ol style="list-style: none; margin: 0px; padding: 0px; display: flex; flex-direction: column; gap: 16px;">
+          <li data-ls="0" style="position: relative; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 22px; background: rgb(255, 255, 255); border: 1.5px solid rgb(225, 231, 243);">
+            <span data-ls-ic="" style="flex: 0 0 auto; width: 84px; height: 84px; border-radius: 22px; background: rgb(241, 244, 250); display: grid; place-items: center;"><img src="../sections/solution-vacancy/04-vacancy-causes/img/store.svg" alt="" aria-hidden="true" style="width: 50px; height: 50px; object-fit: contain; display: block;"></span>
+            <span style="display: flex; flex-direction: column; gap: 6px;"><span data-ls-t="" style="font-size: 17px; font-weight: 800; color: rgb(138, 147, 168);">원인 1 · 상권 변화</span><span data-ls-h="" style="font-size: 26px; line-height: 1.35; font-weight: 500; letter-spacing: -0.045em; color: rgb(138, 147, 168);">주변은 달라졌는데,<br><strong style="font-weight: 800;">내 건물만 그대로인가요?</strong></span></span>
+          </li><li data-ls="1" style="position: relative; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 22px; background: rgb(255, 255, 255); border: 1.5px solid rgb(225, 231, 243);">
+            <span data-ls-ic="" style="flex: 0 0 auto; width: 84px; height: 84px; border-radius: 22px; background: rgb(241, 244, 250); display: grid; place-items: center;"><img src="../sections/solution-vacancy/04-vacancy-causes/img/city.svg" alt="" aria-hidden="true" style="width: 50px; height: 50px; object-fit: contain; display: block;"></span>
+            <span style="display: flex; flex-direction: column; gap: 6px;"><span data-ls-t="" style="font-size: 17px; font-weight: 800; color: rgb(138, 147, 168);">원인 2 · 공급 과잉</span><span data-ls-h="" style="font-size: 26px; line-height: 1.35; font-weight: 500; letter-spacing: -0.045em; color: rgb(138, 147, 168);">내 건물 주변에<br><strong style="font-weight: 800;">매물이 많나요?</strong></span></span>
+          </li><li data-ls="2" style="position: relative; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 22px; background: rgb(255, 255, 255); border: 1.5px solid rgb(225, 231, 243);">
+            <span data-ls-ic="" style="flex: 0 0 auto; width: 84px; height: 84px; border-radius: 22px; background: rgb(241, 244, 250); display: grid; place-items: center;"><img src="../sections/solution-vacancy/04-vacancy-causes/img/chart_down.svg" alt="" aria-hidden="true" style="width: 50px; height: 50px; object-fit: contain; display: block;"></span>
+            <span style="display: flex; flex-direction: column; gap: 6px;"><span data-ls-t="" style="font-size: 17px; font-weight: 800; color: rgb(138, 147, 168);">원인 3 · 경쟁력 저하</span><span data-ls-h="" style="font-size: 26px; line-height: 1.35; font-weight: 500; letter-spacing: -0.045em; color: rgb(138, 147, 168);">내 건물이<br><strong style="font-weight: 800;">주변보다 경쟁력이 없나요?</strong></span></span>
+          </li>
+        </ol>
+        <span aria-hidden="true" style="justify-self: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(255, 255, 255); color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 22px; font-weight: 800; box-shadow: rgba(10, 19, 48, 0.12) 0px 10px 22px;">→</span>
+        <div style="position: relative; align-self: stretch; min-height: 440px;">
+          <div data-vs="0" style="position: absolute; inset: 0px; border-radius: 28px; background: rgb(255, 255, 255); border-width: 5px 1.5px 1.5px; border-style: solid; border-color: rgb(31, 69, 201) rgb(225, 231, 243) rgb(225, 231, 243); border-image: none; padding: 40px 48px 30px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; box-shadow: rgba(10, 19, 48, 0.1) 0px 24px 50px;">
+          <span style="display: flex; align-items: center; gap: 12px;"><span style="padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); font-size: 16px; font-weight: 800; color: rgb(255, 255, 255);">빌딩앤리치 해법</span></span>
+          <div data-vs-sol="" style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 0px;"><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">01</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">상권에 맞는 임차 업종 재설정</strong></div><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; border-top: 1.5px solid rgb(225, 231, 243); padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">02</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">용도 전환 검토</strong></div></div>
+        </div>
+          <div data-vs="1" style="position: absolute; inset: 0px; border-radius: 28px; background: rgb(255, 255, 255); border-width: 5px 1.5px 1.5px; border-style: solid; border-color: rgb(31, 69, 201) rgb(225, 231, 243) rgb(225, 231, 243); border-image: none; padding: 40px 48px 30px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; box-shadow: rgba(10, 19, 48, 0.1) 0px 24px 50px;">
+          <span style="display: flex; align-items: center; gap: 12px;"><span style="padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); font-size: 16px; font-weight: 800; color: rgb(255, 255, 255);">빌딩앤리치 해법</span></span>
+          <div data-vs-sol="" style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 0px;"><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">01</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">주변 매물과 임대 조건 비교</strong></div><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; border-top: 1.5px solid rgb(225, 231, 243); padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">02</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">임대 조건 재검토</strong></div></div>
+        </div>
+          <div data-vs="2" style="position: absolute; inset: 0px; border-radius: 28px; background: rgb(255, 255, 255); border-width: 5px 1.5px 1.5px; border-style: solid; border-color: rgb(31, 69, 201) rgb(225, 231, 243) rgb(225, 231, 243); border-image: none; padding: 40px 48px 30px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; box-shadow: rgba(10, 19, 48, 0.1) 0px 24px 50px;">
+          <span style="display: flex; align-items: center; gap: 12px;"><span style="padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); font-size: 16px; font-weight: 800; color: rgb(255, 255, 255);">빌딩앤리치 해법</span></span>
+          <div data-vs-sol="" style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 0px;"><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">01</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">보증금·월세 조정</strong></div><div style="flex: 1 1 0%; display: flex; align-items: center; gap: 26px; border-top: 1.5px solid rgb(225, 231, 243); padding: 10px 4px;"><span style="flex: 0 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: rgb(31, 69, 201);">02</span><strong style="font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);">시설 개선</strong></div></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="income" data-screen-label="05 Income causes" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(243, 245, 249); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 1;">
+    <h2 data-rv="" style="margin: 0px 0px 60px; font-size: 60px; line-height: 1.3; font-weight: 400; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;"><strong style="font-size: 72px; font-weight: 800; color: rgb(10, 19, 48);">수익이 낮은 원인</strong>에 따라, 해결 방법이 달라집니다.</h2>
+    <div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 32px;">
+      
+        <div data-rv="" style="display: flex; flex-direction: column; border-radius: 32px; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.08) 0px 24px 56px; overflow: hidden; transition-delay: 0.15s;">
+          <div style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 40px 44px 36px; overflow: hidden;">
+            <span aria-hidden="true" style="position: absolute; right: 34px; top: 24px; font-size: 92px; line-height: 1; font-weight: 800; letter-spacing: -0.06em; color: rgb(238, 243, 255);"><span class="sc-interp">01</span></span>
+            <span style="position: relative; align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 15px; font-weight: 800; white-space: nowrap;"><span class="sc-interp">원인 1 · 시세보다 낮은 월세</span></span>
+            <span style="position: relative; font-size: 32px; line-height: 1.4; font-weight: 500; letter-spacing: -0.045em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">내 건물의 월세가
+</span><strong style="font-weight: 800;"><span class="sc-interp">주변 시세보다 낮나요?</span></strong><span class="sc-interp"></span></span>
+          </div>
+          <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 16px; padding: 28px 40px 36px; background: linear-gradient(rgb(243, 246, 253) 0%, rgb(233, 239, 252) 100%); border-top: 1px solid rgb(225, 231, 243);">
+            <span style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); font-size: 16px; font-weight: 800; color: rgb(255, 255, 255);">빌딩앤리치 해법</span>
+            <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px;">
+              
+                <span style="flex: 1 1 0%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 0px 24px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(220, 229, 247); box-shadow: rgba(31, 69, 201, 0.06) 0px 8px 20px; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 16px;">✓</span><span class="sc-interp">주변 임대 시세 비교</span></span>
+              
+                <span style="flex: 1 1 0%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 0px 24px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(220, 229, 247); box-shadow: rgba(31, 69, 201, 0.06) 0px 8px 20px; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 16px;">✓</span><span class="sc-interp">명도·재계약 조건 검토</span></span>
+              
+                <span style="flex: 1 1 0%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 0px 24px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(220, 229, 247); box-shadow: rgba(31, 69, 201, 0.06) 0px 8px 20px; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 16px;">✓</span><span class="sc-interp">신규 임차인 유치</span></span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div data-rv="" style="display: flex; flex-direction: column; border-radius: 32px; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.08) 0px 24px 56px; overflow: hidden; transition-delay: 0.3s;">
+          <div style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 40px 44px 36px; overflow: hidden;">
+            <span aria-hidden="true" style="position: absolute; right: 34px; top: 24px; font-size: 92px; line-height: 1; font-weight: 800; letter-spacing: -0.06em; color: rgb(238, 243, 255);"><span class="sc-interp">02</span></span>
+            <span style="position: relative; align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 15px; font-weight: 800; white-space: nowrap;"><span class="sc-interp">원인 2 · 노후시설·불편한 구조</span></span>
+            <span style="position: relative; font-size: 32px; line-height: 1.4; font-weight: 500; letter-spacing: -0.045em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp"></span><strong style="font-weight: 800;"><span class="sc-interp">건물이 낡고 활용하기 불편해</span></strong><span class="sc-interp">
+월세를 높이기 힘드신가요?</span></span>
+          </div>
+          <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 16px; padding: 28px 40px 36px; background: linear-gradient(rgb(243, 246, 253) 0%, rgb(233, 239, 252) 100%); border-top: 1px solid rgb(225, 231, 243);">
+            <span style="align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); font-size: 16px; font-weight: 800; color: rgb(255, 255, 255);">빌딩앤리치 해법</span>
+            <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px;">
+              
+                <span style="flex: 1 1 0%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 0px 24px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(220, 229, 247); box-shadow: rgba(31, 69, 201, 0.06) 0px 8px 20px; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 16px;">✓</span><span class="sc-interp">임차인 선호 공간·구조 파악</span></span>
+              
+                <span style="flex: 1 1 0%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 0px 24px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(220, 229, 247); box-shadow: rgba(31, 69, 201, 0.06) 0px 8px 20px; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span aria-hidden="true" style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 16px;">✓</span><span class="sc-interp">공간 개선 검토</span></span>
+              
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  </div></section>
+
+
+<section data-anim="" data-screen-label="06 Case" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(243, 245, 249); padding: 120px max(80px, -640px + 50vw) 48px;" data-in="1">
+  <div data-fit="" style="zoom: 0.933807;">
+    <div data-rv="" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 36px;">
+      <h2 style="margin: 0px; font-size: 56px; line-height: 1.28; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48);">공실·임대수익 개선 <strong style="font-weight: 800;">성공 사례</strong></h2>
+      <span style="margin-bottom: 10px; padding: 10px 18px; border-radius: 999px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 17px; font-weight: 800; white-space: nowrap;">신사동 · 1층 대형 베이커리 유치</span>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.12fr); gap: 44px; align-items: stretch;">
+      <div data-rv="" style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 14px; min-height: 480px; transition-delay: 0.1s;">
+        <figure style="margin: 0px; position: relative; border-radius: 20px; overflow: hidden; background: rgb(10, 19, 48);">
+          <img src="../sections/solution-vacancy/06-case/img/vac-case-before.webp" alt="신사동 · 개선 전, 전 층 공실이던 건물" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 42% center; display: block; filter: saturate(0.75);">
+          <span style="position: absolute; left: 18px; top: 18px; padding: 8px 16px; border-radius: 999px; background: rgb(90, 97, 119); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;">개선 전</span>
+        </figure>
+        <figure style="margin: 0px; position: relative; border-radius: 20px; overflow: hidden; background: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.18) 0px 24px 50px;">
+          <img src="../sections/solution-vacancy/06-case/img/vac-case.webp" alt="신사동 · 개선 후, 1층 파리바게트 입점" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block;">
+          <span style="position: absolute; left: 18px; top: 18px; padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;">개선 후</span>
+        </figure>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div data-rv="" style="display: flex; gap: 16px; align-items: center; transition-delay: 0.2s;">
+          <span style="flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: rgb(255, 255, 255); border: 2px solid rgb(195, 202, 214); color: rgb(90, 97, 119); display: grid; place-items: center; font-size: 16px; font-weight: 800;">문제</span>
+          <div style="flex: 1 1 0%; padding: 20px 26px; border-radius: 16px; background: rgb(255, 255, 255); border: 1px solid rgb(225, 230, 239); font-size: 26px; line-height: 1.4; font-weight: 500; letter-spacing: -0.04em; color: rgb(10, 19, 48);">입지와 맞지 않는 임차 업종으로 <strong style="font-size: 32px; font-weight: 800; color: rgb(10, 19, 48);">전층 공실</strong></div>
+        </div>
+        <div data-rv="" style="display: flex; gap: 16px; align-items: flex-start; transition-delay: 0.35s;">
+          <span style="flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 15px; font-weight: 800; box-shadow: rgba(31, 69, 201, 0.16) 0px 0px 0px 6px;">전략</span>
+          <div style="flex: 1 1 0%; padding: 22px 24px 24px; border-radius: 20px; background: rgb(255, 255, 255); border: 2px solid rgb(31, 69, 201); box-shadow: rgba(31, 69, 201, 0.16) 0px 20px 44px;">
+            <strong style="display: block; font-size: 38px; line-height: 1.25; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48);"><span style="color: rgb(31, 69, 201);">수요에 맞는</span> 임차업종 재구성</strong>
+            <div style="margin-top: 18px; display: grid; grid-template-columns: minmax(0px, 1fr) 22px minmax(0px, 1fr) 22px minmax(0px, 1.1fr); gap: 8px 6px; align-items: center; text-align: center;">
+              <span style="padding: 8px 0px; border-radius: 8px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 17px; font-weight: 800;">입지</span><span></span><span style="padding: 8px 0px; border-radius: 8px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 17px; font-weight: 800;">예상 수요</span><span></span><span style="padding: 8px 0px; border-radius: 8px; background: rgb(227, 234, 255); color: rgb(31, 69, 201); font-size: 17px; font-weight: 800;">임차 기획</span>
+              <span style="padding: 16px 8px; border-radius: 12px; background: rgb(243, 245, 249); font-size: 21px; font-weight: 700; letter-spacing: -0.04em; color: rgb(10, 19, 48);">인근 초등학교</span><span aria-hidden="true" style="color: rgb(31, 69, 201); font-weight: 800;">→</span><span style="padding: 16px 8px; border-radius: 12px; background: rgb(243, 245, 249); font-size: 21px; font-weight: 700; letter-spacing: -0.04em; color: rgb(10, 19, 48);">하교 후 바로 갈 학원</span><span aria-hidden="true" style="color: rgb(31, 69, 201); font-weight: 800;">→</span><span style="padding: 16px 8px; border-radius: 12px; background: rgb(31, 69, 201); font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255);">상층 · 학원</span>
+              <span style="padding: 16px 8px; border-radius: 12px; background: rgb(243, 245, 249); font-size: 21px; font-weight: 700; letter-spacing: -0.04em; color: rgb(10, 19, 48);">주변 주거지역</span><span aria-hidden="true" style="color: rgb(31, 69, 201); font-weight: 800;">→</span><span style="padding: 16px 8px; border-radius: 12px; background: rgb(243, 245, 249); font-size: 21px; font-weight: 700; letter-spacing: -0.04em; color: rgb(10, 19, 48);">가족 단위 방문</span><span aria-hidden="true" style="color: rgb(31, 69, 201); font-weight: 800;">→</span><span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-radius: 12px; background: rgb(31, 69, 201); font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255);">1층 · 대형 베이커리<small style="font-size: 15px; font-weight: 600; color: rgb(220, 229, 255);">핵심 매장으로 기획</small></span>
+            </div>
+          </div>
+        </div>
+        <div data-rv="" style="display: flex; gap: 16px; align-items: center; transition-delay: 0.5s;">
+          <span style="flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: rgb(10, 19, 48); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 15px; font-weight: 800;">결과</span>
+          <div style="flex: 1 1 0%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 18px; background: rgb(10, 19, 48);">
+            <span style="display: flex; align-items: center; gap: 14px;"><span aria-hidden="true" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: rgb(31, 69, 201); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 22px; font-weight: 800;">✓</span><span style="font-size: 32px; font-weight: 800; letter-spacing: -0.05em; color: rgb(255, 255, 255); white-space: nowrap;">전층 <span style="color: rgb(110, 147, 255);">임대 완료</span></span></span>
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;"><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); color: rgb(255, 255, 255); font-size: 18px; font-weight: 700; white-space: nowrap;">상부층 학원</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); color: rgb(255, 255, 255); font-size: 18px; font-weight: 700; white-space: nowrap;">1층 파리바게트</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-rv="" style="margin-top: 40px; display: flex; justify-content: center; transition-delay: 0.6s;">
+      <a href="BR 성공사례-16 신사동.dc.html" class="scp3" style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0px 36px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 19px; font-weight: 800;">사례 자세히 보기 <span aria-hidden="true">→</span></a>
+    </div>
+  </div></section>
+
+
+<section data-anim="" data-screen-label="07 Process" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 1;">
+    <h2 data-rv="" style="margin: 0px 0px 96px; font-size: 64px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;"><span style="color: rgb(31, 69, 201);">공실·임대수익</span> 개선 진행순서</h2>
+    <div style="width: 100%; display: grid; grid-template-columns: minmax(0px, 1fr) 90px minmax(0px, 1fr); align-items: center;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 30px;">
+        <span data-rv="" style="padding: 10px 24px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 20px; font-weight: 800;">STEP 1 (무료)</span>
+        <div style="display: flex; align-items: center;">
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: 0px; border-radius: 50%; background: rgb(238, 243, 255); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.15s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">건물·상권
+분석</span></span><span aria-hidden="true" style="position: absolute; right: -6px; top: 50%; transform: translateY(-50%); z-index: 2; color: rgb(31, 69, 201); font-size: 22px; font-weight: 800;">→</span></div>
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: -22px; border-radius: 50%; background: rgb(220, 230, 255); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.27s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">원인
+진단</span></span><span aria-hidden="true" style="position: absolute; right: -6px; top: 50%; transform: translateY(-50%); z-index: 2; color: rgb(31, 69, 201); font-size: 22px; font-weight: 800;">→</span></div>
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: -22px; border-radius: 50%; background: rgb(195, 211, 250); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.39s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">맞춤 개선안
+브리핑</span></span></div>
+          
+        </div>
+      </div>
+      <div style="align-self: stretch; position: relative; display: grid; place-items: center;">
+        <span aria-hidden="true" style="position: absolute; top: 0px; bottom: 0px; left: 50%; border-left: 2px dashed rgb(201, 210, 227);"></span>
+        <span data-rv="" aria-hidden="true" style="position: relative; margin-top: 60px; width: 48px; height: 48px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.14) 0px 8px 20px; color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 22px; font-weight: 800; transition-delay: 0.5s;">→</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 30px;">
+        <span data-rv="" style="padding: 10px 24px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 20px; font-weight: 800; transition-delay: 0.55s;">STEP 2 (유료)</span>
+        <div style="display: flex; align-items: center;">
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: 0px; border-radius: 50%; background: rgb(236, 238, 244); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.65s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">실행계획
+수립</span></span><span aria-hidden="true" style="position: absolute; right: -6px; top: 50%; transform: translateY(-50%); z-index: 2; color: rgb(31, 69, 201); font-size: 22px; font-weight: 800;">→</span></div>
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: -22px; border-radius: 50%; background: rgb(213, 218, 230); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.77s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line;"><span class="sc-interp">개선안
+실행</span></span><span aria-hidden="true" style="position: absolute; right: -6px; top: 50%; transform: translateY(-50%); z-index: 2; color: rgb(31, 69, 201); font-size: 22px; font-weight: 800;">→</span></div>
+          
+            <div data-rv="" style="position: relative; flex: 0 0 auto; width: 190px; height: 190px; margin-left: -22px; border-radius: 50%; background: rgb(10, 19, 48); border: 1px solid rgba(10, 19, 48, 0.08); display: grid; place-items: center; text-align: center; transition-delay: 0.89s;"><span style="font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255); white-space: pre-line;"><span class="sc-interp">임대
+성과 개선</span></span></div>
+          
+        </div>
+      </div>
+    </div>
+    <div data-rv="" style="margin-top: 104px; width: 100%; max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 26px 30px 26px 40px; border-radius: 20px; background: rgb(10, 19, 48); transition-delay: 0.9s;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255);">공실·수익저하 원인부터 문제 해결까지</span>
+        <span style="font-size: 16px; line-height: 1.5; font-weight: 500; color: rgb(195, 204, 226);">단계별로 어떤 도움을 받을 수 있는지 확인해 보세요.</span>
+      </div>
+      <a href="BR 서비스안내 v4.dc.html" class="scpa" style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0px 30px; border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); font-size: 18px; font-weight: 800;">전체 서비스 안내 보기 <span>→</span></a>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="free" data-screen-label="08 Inquiry" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(10, 19, 48); color: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.05fr); gap: 72px; align-items: center; zoom: 1;">
+    <div style="display: flex; flex-direction: column; gap: 40px;">
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <h2 style="margin: 0px; font-size: 56px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em;"><span style="color: rgb(91, 134, 255);"><span class="sc-interp">임대수익을 높일 방법,</span></span><span class="sc-interp"></span><br><span style="color: rgb(91, 134, 255);"><span class="sc-interp"></span></span><span class="sc-interp">무료로 확인해 보세요</span></h2>
+        
+        <p style="margin: 0px; font-size: 22px; line-height: 1.7; color: rgb(195, 204, 226);">현재 고민을 알려주시면,<br>무엇부터 검토하면 좋을지 함께 정리해드립니다.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, 0.16);">
+        <a href="tel:02-356-1240" class="scpk" style="display: flex; align-items: center; gap: 24px; padding: 24px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255);"><span style="width: 96px; font-size: 18px; color: rgb(201, 211, 230);">전화 상담</span><span style="font-size: 34px; font-weight: 700; letter-spacing: -0.01em;">02-356-1240</span></a>
+        <a href="tel:010-9504-9659" class="scpk" style="display: flex; align-items: center; gap: 24px; padding: 24px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255);"><span style="width: 96px; font-size: 18px; color: rgb(201, 211, 230);">휴대전화</span><span style="font-size: 34px; font-weight: 700; letter-spacing: -0.01em;">010-9504-9659</span></a>
+      </div>
+      <a href="https://open.kakao.com/o/sSVv7lSi" class="scpe" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgb(254, 229, 0); color: rgb(25, 22, 0); padding: 18px 28px; border-radius: 999px; font-size: 19px; font-weight: 700;"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1C5.9 1 1 4.9 1 9.7c0 3.1 2 5.8 5.1 7.3l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.8S18.1 1 12 1z" fill="#191600"></path></svg>카카오톡으로 상담하기</a>
+    </div>
+    <div style="background: rgb(255, 255, 255); color: rgb(10, 19, 48); border-radius: 24px; padding: 38px 40px; box-shadow: rgba(0, 0, 0, 0.25) 0px 24px 60px;">
+      
+      
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">내 건물 무료 진단 신청</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px;">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">성함<input placeholder="성함" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">연락처<input placeholder="010-0000-0000" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">건물 위치<input placeholder="시, 구, 동 또는 건물 주소" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">고민 유형<select style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px; appearance: auto;"><option value="건물종합진단"><span class="sc-interp">건물종합진단</span></option><option value="개발방향검토"><span class="sc-interp">개발방향검토</span></option><option value="용도전환"><span class="sc-interp">용도전환</span></option><option value="공실·임대수익개선"><span class="sc-interp">공실·임대수익개선</span></option><option value="리모델링·증축 검토"><span class="sc-interp">리모델링·증축 검토</span></option><option value="신축 검토"><span class="sc-interp">신축 검토</span></option><option value="매각전략"><span class="sc-interp">매각전략</span></option><option value="기타"><span class="sc-interp">기타</span></option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">처음 알게 된 경로<select style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px; appearance: auto;"><option value="" selected="">선택해 주세요</option><option>네이버 검색</option><option>네이버 블로그</option><option>유튜브</option><option>AI 검색 (챗GPT,제미나이 등)</option><option>카카오톡 오픈채팅방</option><option>지인 소개</option><option>기타</option></select></label>
+          <button style="font: inherit; cursor: pointer; background: none; border: 0px; padding: 0px; display: flex; align-items: flex-start; gap: 12px; text-align: left;">
+            <span style="flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; border: 2px solid rgb(174, 184, 201); background: rgb(255, 255, 255); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 14px; font-weight: 800;"><span class="sc-interp"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600; color: rgb(10, 19, 48);">개인정보 수집 및 이용에 동의합니다. (필수)</span><span style="font-size: 15px; color: rgb(90, 97, 119); line-height: 1.5;">수집 항목: 성함, 연락처, 건물 위치, 고민 유형 · 이용 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년</span></span>
+          </button>
+          
+          <button class="scpl" style="border: 0px; cursor: pointer; font-style: inherit; font-variant: inherit; font-weight: 700; font-stretch: inherit; font-size: 20px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; background: rgb(10, 19, 48); color: rgb(255, 255, 255); padding: 22px; border-radius: 999px;">무료 진단 신청하기 →</button>
+        </div>
+      
+    </div>
+  </div></section>
+
+<script>
+/* 빌딩앤리치 공통 스크립트 (아임웹: 환경설정 > SEO/헤더설정 > Body 코드에 <script>로 한 번만 넣기)
+   1) 등장 애니메이션: data-anim 이 붙은 섹션이 화면에 들어오면 data-in="1" 을 붙임
+   2) 화면 맞춤: data-fit 영역이 섹션 높이보다 크면 비율을 줄여서 한 화면에 들어가게 함
+   3) 섹션 스크롤(풀페이지): PC(1024px 이상)에서 휠 한 번에 한 섹션씩 이동
+      - 성공사례, 강의/세미나 페이지는 NO_FP_PATHS 에 주소를 넣어서 제외
+*/
+(function () {
+  if (window.__brCommon) return; window.__brCommon = 1;
+
+  /* ===== 설정 ===== */
+  var FP_ON = true;                       // 섹션 스크롤 쓰지 않으면 false (추가금 미선택 시)
+  var NO_FP_PATHS = ['/case', '/edu'];    // 섹션 스크롤 뺄 페이지 주소(아임웹 실제 URL로 바꾸기). 하위 주소까지 포함
+  var SNAP_SELECTOR = 'section[data-screen-label], .br-snap'; // 멈출 위치. 아임웹 기본 위젯 섹션은 섹션 설정의 CSS 클래스에 br-snap 추가
+  var HEADER_OFFSET = 0;                  // 고정 헤더 때문에 가려지면 헤더 높이(px) 입력
+
+  var path = location.pathname.replace(/\/+$/, '') || '/';
+  var noFp = !FP_ON || NO_FP_PATHS.some(function (p) { return path === p || path.indexOf(p + '/') === 0; }) || document.querySelector('[data-no-fp]');
+
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (w) {
+      var s = w.closest('[data-fit-box]') || w.closest('section'); if (!s) return;
+      w.style.zoom = 1;
+      var cs = getComputedStyle(s);
+      var av = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var z = 1;
+      for (var i = 0; i < 6; i++) {
+        var h = w.getBoundingClientRect().height; if (h <= av + 1) break;
+        z = Math.max(0.6, z * av / h * 0.995); w.style.zoom = String(z); if (z <= 0.6) break;
+      }
+    });
+  }
+  function anim() {
+    var els = document.querySelectorAll('[data-anim]:not([data-in])');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.setAttribute('data-in', '1'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute('data-in', '1'); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  function refresh() { fit(); anim(); steps(); typing(); setTimeout(fit, 300); setTimeout(function () { fit(); anim(); }, 900); setTimeout(fit, 2000); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+  /* 스크롤 단계 섹션(메인 칼국수집→스타벅스): 스크롤 위치에 따라 STEP 1~3 강조 */
+  function steps() {
+    document.querySelectorAll('[data-fp-steps]').forEach(function (sec) {
+      var vh = window.innerHeight, n = Math.max(1, Math.round(sec.offsetHeight / vh));
+      var i = Math.floor((-sec.getBoundingClientRect().top + vh * 0.5) / vh);
+      i = Math.max(0, Math.min(n - 1, i)); if (sec.getAttribute('data-step') !== String(i)) sec.setAttribute('data-step', i);
+    });
+  }
+  window.addEventListener('scroll', steps, { passive: true }); window.addEventListener('resize', steps);
+  /* 메인 히어로 타이핑 효과: data-br-type 글자를 한 글자씩 썼다 지웠다 반복 */
+  function typing() {
+    document.querySelectorAll('[data-br-type]').forEach(function (el) {
+      if (el.__typing) return; el.__typing = 1;
+      var full = el.getAttribute('data-br-type'), tn = el.firstChild;
+      if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
+      var n = 0, L = full.length;
+      tn.nodeValue = '';
+      function tick(dir) {
+        n += dir; tn.nodeValue = full.slice(0, n);
+        if (dir > 0 && n >= L) setTimeout(function () { tick(-1); }, 2200);
+        else if (dir < 0 && n <= 0) setTimeout(function () { tick(1); }, 600);
+        else setTimeout(function () { tick(dir); }, dir > 0 ? 140 : 60);
+      }
+      setTimeout(function () { tick(1); }, 700);
+    });
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', refresh);
+  if (document.readyState !== 'loading') refresh(); else document.addEventListener('DOMContentLoaded', refresh);
+
+  if (noFp) return;
+  var lockEnd = 0, lastW = 0, after = false;
+  function secs() { return Array.prototype.filter.call(document.querySelectorAll(SNAP_SELECTOR), function (s) { return !(s.parentElement && s.parentElement.closest(SNAP_SELECTOR)) && s.offsetHeight > 150; }); }
+  function go(t) {
+    var y0 = window.scrollY, d = t - y0, T = 760, t0 = performance.now(); lockEnd = Date.now() + T;
+    var ez = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    (function step(now) { var k = Math.min(1, (now - t0) / T); window.scrollTo(0, y0 + d * ez(k)); if (k < 1) requestAnimationFrame(step); else after = true; })(performance.now());
+  }
+  function points() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ps = secs().map(function (s) { return Math.round(s.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET); }).concat(Array.prototype.map.call(document.querySelectorAll('[data-fp-step]'), function (m) { return Math.round(m.getBoundingClientRect().top + window.scrollY); })).filter(function (p) { return p < max - 2; });
+    ps.push(max); return Array.from(new Set(ps)).sort(function (a, b) { return a - b; });
+  }
+  function move(dir, e) {
+    var y = window.scrollY, vh = window.innerHeight;
+    var cur = secs().find(function (s) { var r = s.getBoundingClientRect(); return r.top <= 2 + HEADER_OFFSET && r.bottom > 2; });
+    if (cur && cur.offsetHeight > vh + 4 && !cur.hasAttribute('data-fp-steps')) { var r = cur.getBoundingClientRect(); if (dir > 0 && r.bottom > vh + 4) return false; if (dir < 0 && r.top < -4) return false; }
+    var ps = points(); var t = dir > 0 ? ps.find(function (p) { return p > y + 4; }) : ps.slice().reverse().find(function (p) { return p < y - 4; });
+    if (t == null) return false; if (e) e.preventDefault(); go(t); return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || window.innerWidth < 1024 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var now = Date.now(), gap = now - lastW; lastW = now;
+    if (now < lockEnd) { e.preventDefault(); return; }
+    if (after && gap < 180) { e.preventDefault(); return; }
+    after = false; var dir = Math.sign(e.deltaY); if (!dir) return; move(dir, e);
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    var tg = e.target && e.target.tagName; if (/INPUT|TEXTAREA|SELECT/.test(tg || '') || window.innerWidth < 1024) return;
+    var k = e.key; var dir = (k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir) return; if (Date.now() < lockEnd) { e.preventDefault(); return; } move(dir, e);
+  });
+})();
+
+</script>
+</body></html>

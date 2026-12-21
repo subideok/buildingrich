@@ -1,0 +1,81 @@
+{
+ "main": {
+  "folder": "01_메인",
+  "sections": [
+   "01-hero",
+   "02-worry",
+   "03-strategy",
+   "04-cases",
+   "05-solutions",
+   "06-expert",
+   "07-process",
+   "08-reviews",
+   "09-inquiry"
+  ]
+ },
+ "about": {
+  "folder": "02_회사소개",
+  "sections": [
+   "01-intro",
+   "02-one-stop",
+   "03-why",
+   "04-experts"
+  ]
+ },
+ "service": {
+  "folder": "03_서비스안내",
+  "sections": [
+   "01-scope",
+   "02-free",
+   "03-paid",
+   "04-onestop",
+   "05-inquiry"
+  ]
+ },
+ "solution-vacancy": {
+  "folder": "04_솔루션_공실임대수익개선",
+  "sections": [
+   "01-hero",
+   "02-worry",
+   "03-statement",
+   "04-vacancy-causes",
+   "05-income-causes",
+   "06-case",
+   "07-process",
+   "08-inquiry"
+  ]
+ },
+ "solution-sale": {
+  "folder": "05_솔루션_매각전략",
+  "sections": [
+   "01-hero",
+   "02-worry",
+   "03-statement",
+   "04-process",
+   "05-case-nonhyeon",
+   "06-case-yangjae",
+   "07-inquiry"
+  ]
+ },
+ "solution-construction": {
+  "folder": "06_솔루션_공사서비스",
+  "sections": [
+   "01-hero",
+   "02-reality",
+   "03-b-cost",
+   "04-statement",
+   "05-process",
+   "06-case",
+   "07-why",
+   "08-inquiry"
+  ]
+ },
+ "seminar": {
+  "folder": "07_강의세미나",
+  "sections": [
+   "01-title",
+   "02-tabs",
+   "03-board"
+  ]
+ }
+}

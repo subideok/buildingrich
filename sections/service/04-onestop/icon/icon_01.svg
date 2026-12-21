@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 1120 560" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 560px; overflow: visible;">
+        <defs><linearGradient id="osArc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D7F4" stop-opacity=".9"></stop><stop offset="1" stop-color="#C9D7F4" stop-opacity="0"></stop></linearGradient><marker id="osAh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F45C9"></path></marker></defs>
+        <path d="M120 480 C120 150 330 60 560 60 C790 60 1000 150 1000 480" fill="none" stroke="url(#osArc)" stroke-width="34" stroke-linecap="round"></path>
+        <path d="M560 172 V214" stroke="#1F45C9" stroke-width="2.5"></path>
+        <path d="M430 262 C250 262 186 290 186 352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+        <path d="M560 290 V352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+        <path d="M690 262 C870 262 934 290 934 352" fill="none" stroke="#1F45C9" stroke-width="2.5" marker-end="url(#osAh)"></path>
+      </svg>

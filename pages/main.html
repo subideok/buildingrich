@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01_메인 09_Inquiry</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- [CSS 시작] 아임웹에서는 이 <style>을 사이트 전체 CSS(헤더 코드)에 한 번만 넣고, 섹션마다 반복하지 않아도 됩니다 -->
+<style>
+body{margin:0;font-family:"Pretendard Variable",Pretendard,sans-serif;}
+
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  
+x-dc{display:none!important}
+html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
+html,body{margin:0;padding:0}a{color:inherit}a:hover{color:inherit}
+
+
+body{margin:0;background:#D9DCE3;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#0A1330;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:#0A1330;text-decoration:none}
+a:hover{color:#1F45C9}
+*{box-sizing:border-box}
+input,textarea,button{font-family:inherit}
+@keyframes brBlink{0%{opacity:1}50%{opacity:0}}
+@keyframes brMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brPulse{0%{box-shadow:0 0 0 0 rgba(31,69,201,0.55)}70%{box-shadow:0 0 0 16px rgba(31,69,201,0)}100%{box-shadow:0 0 0 0 rgba(31,69,201,0)}}
+[data-rv]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-in] [data-rv]{opacity:1;transform:none}
+[data-bar]{transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .5s}
+[data-in] [data-bar]{transform:scaleX(1)}
+html{scroll-behavior:auto}
+
+#case [data-st]{opacity:.22;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s,box-shadow .4s}
+#case [data-ph]{transition:opacity .5s,transform .5s}
+#case[data-step="0"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="0"] [data-st="0"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="0"] [data-st="0"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="1"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="1"] [data-st="1"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="1"] [data-st="1"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="2"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="2"] [data-st="2"]{background:#EEF3FF !important;border-color:#1F45C9 !important;box-shadow:0 14px 30px rgba(31,69,201,0.14)}
+#case[data-step="2"] [data-st="2"] [data-st-n]{background:#1F45C9 !important;color:#fff !important;border-color:#1F45C9 !important}
+#case[data-step="3"] [data-st="0"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="1"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="2"]{opacity:1;transform:none}
+#case[data-step="3"] [data-st="3"]{opacity:1;transform:none}
+#case[data-step="0"] [data-ph="a"],#case[data-step="1"] [data-ph="a"]{opacity:.45;transform:scale(.97)}
+#case[data-step="2"] [data-ph="b"],#case[data-step="3"] [data-ph="b"]{opacity:.45;transform:scale(.97)}
+
+#br-float a:hover{background:rgba(255,255,255,0.1)}#br-float [data-br-top]:hover{background:#F3F5F9}
+</style>
+<!-- [CSS 끝] -->
+</head><body>
+
+<section id="top" data-screen-label="01 Hero" style="position: relative; height: 100vh; min-height: 820px; background: rgb(5, 9, 22); overflow: hidden;">
+  <video src="../sections/main/01-hero/img/hero.mp4" poster="../sections/main/01-hero/img/case-12.webp" loop="" playsinline="" preload="auto" muted="" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block;"></video>
+  <img id="hero-thumb" src="../sections/main/01-hero/img/hero-thumb.webp" alt="빌딩앤리치 유튜브 영상" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1s;">
+  <div style="position: absolute; inset: 0px; background: linear-gradient(90deg, rgba(5, 9, 22, 0.9) 0%, rgba(5, 9, 22, 0.66) 45%, rgba(5, 9, 22, 0.2) 100%);"></div>
+  <div style="position: absolute; inset: 0px 0px auto; height: 200px; background: linear-gradient(rgba(5, 9, 22, 0.6) 0%, rgba(5, 9, 22, 0) 100%);"></div>
+  <div style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 460px; background: linear-gradient(rgba(5, 9, 22, 0) 0%, rgba(5, 9, 22, 0.75) 45%, rgba(5, 9, 22, 0.95) 100%);"></div>
+  <h1 style="position: absolute; left: 0px; right: 0px; top: 50%; transform: translateY(-62%); margin: 0px; padding: 0px max(80px, -640px + 50vw); display: flex; flex-direction: column; gap: 6px; letter-spacing: -0.05em; line-height: 1.16; color: rgb(255, 255, 255);">
+    <span style="font-size: 96px; font-weight: 300;">내 <strong style="font-weight: 800; color: rgb(91, 134, 255); text-shadow: rgba(5, 9, 22, 0.55) 0px 2px 6px, rgba(5, 9, 22, 0.6) 0px 4px 28px;">건물 수익</strong>,</span>
+    <span data-br-type="지금이 최선일까요?" style="font-size: 112px; font-weight: 800; min-height: 1.16em; display: flex; align-items: center;"><span style="display: inline-block; width: 6px; height: 0.92em; margin-left: 10px; background: rgb(169, 193, 255); animation: 1s steps(1) 0s infinite normal none running brBlink;"></span></span>
+  </h1>
+  <div style="position: absolute; left: max(80px, -640px + 50vw); right: max(80px, -640px + 50vw); bottom: 112px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;">
+    <div style="display: flex; align-items: flex-end; gap: 44px;">
+      <a href="#free" class="scp4" style="display: flex; align-items: center; gap: 14px; height: 76px; padding: 0px 38px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 23px; font-weight: 800; letter-spacing: -0.02em; box-shadow: rgba(31, 69, 201, 0.45) 0px 16px 40px; animation: 2.6s ease-out 0s infinite normal none running brPulse;">무료 건물 진단 신청 <span aria-hidden="true">→</span></a>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-left: 16px; text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 16px;"><span style="font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.85);">누적 프로젝트</span><span style="font-size: clamp(58px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: rgb(255, 255, 255); white-space: nowrap;">1,100<span style="font-size: clamp(24px, 2vw, 30px); color: rgb(91, 134, 255); margin-left: 6px;">건+</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-left: clamp(40px, 3.6vw, 64px); text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 16px;"><span style="font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.85);">2023 매출액</span><span style="font-size: clamp(58px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: rgb(255, 255, 255); white-space: nowrap;">320<span style="font-size: clamp(24px, 2vw, 30px); color: rgb(91, 134, 255); margin-left: 6px;">억</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-left: clamp(40px, 3.6vw, 64px); text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 16px;"><span style="font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.85);">2024 매출액</span><span style="font-size: clamp(58px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: rgb(255, 255, 255); white-space: nowrap;">400<span style="font-size: clamp(24px, 2vw, 30px); color: rgb(91, 134, 255); margin-left: 6px;">억</span></span></div>
+    </div>
+  </div>
+  <a href="#case" class="scp5" style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: rgba(255, 255, 255, 0.82);">성공 전략 보기 <span>↓</span></a></section>
+
+
+<section data-anim="" id="worry" data-screen-label="02 Worry" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(10, 19, 48); padding: 120px max(80px, -640px + 50vw) 64px;" data-in="1">
+  <div data-fit="" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; zoom: 1;">
+    <span data-rv="" style="display: flex; align-items: center; gap: 16px; font-size: 19px; font-weight: 500; color: rgba(255, 255, 255, 0.7); margin-bottom: 44px;"><span style="width: 28px; height: 1px; background: rgba(255, 255, 255, 0.5);"></span>건물주님의 고민<span style="width: 28px; height: 1px; background: rgba(255, 255, 255, 0.5);"></span></span>
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+      <p data-rv="" style="margin: 0px; font-size: 56px; line-height: 1.32; font-weight: 500; letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.92); transition-delay: 0.15s;">공실이 계속 되시나요?</p>
+      <p data-rv="" style="margin: 0px; font-size: 56px; line-height: 1.32; font-weight: 500; letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.92); transition-delay: 0.45s;">건물 수익이 낮으신가요?</p>
+      <p data-rv="" style="margin: 0px; font-size: 56px; line-height: 1.32; font-weight: 500; letter-spacing: -0.045em; color: rgba(255, 255, 255, 0.92); transition-delay: 0.75s;">매각이 안되시나요?</p>
+    </div>
+    <span data-rv="" style="width: 1px; height: 64px; background: rgba(255, 255, 255, 0.35); margin: 44px 0px 40px; transition-delay: 1.05s;"></span>
+    <p data-rv="" style="margin: 0px; font-size: 76px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(255, 255, 255); transition-delay: 1.25s;"><span style="color: rgb(91, 134, 255);">빌딩앤리치</span>는 이런 고민을<br>해결해 왔습니다.</p>
+  </div></section>
+
+
+<section data-anim="" id="case" data-screen-label="03 Strategy" data-fp-steps="" data-step="0" style="position: relative; height: 400vh; background: rgb(255, 255, 255);" data-in="1">
+  <span data-fp-step="" aria-hidden="true" style="position: absolute; top: 0px; left: 0px; width: 1px; height: 1px;"></span><span data-fp-step="" aria-hidden="true" style="position: absolute; top: 100vh; left: 0px; width: 1px; height: 1px;"></span><span data-fp-step="" aria-hidden="true" style="position: absolute; top: 200vh; left: 0px; width: 1px; height: 1px;"></span><span data-fp-step="" aria-hidden="true" style="position: absolute; top: 300vh; left: 0px; width: 1px; height: 1px;"></span>
+  <div data-fit-box="" style="position: sticky; top: 0px; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 108px max(80px, -640px + 50vw) 36px;">
+    <div data-fit="" style="display: grid; grid-template-columns: minmax(0px, 0.92fr) minmax(0px, 1.08fr); gap: 52px; align-items: center; zoom: 0.913356;">
+      <div style="position: relative; display: flex; flex-direction: column; gap: 18px;">
+        <div data-ph="b"><figure style="margin: 0px; position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.14) 0px 18px 40px;">
+          <img src="../sections/main/03-strategy/img/exec-before.webp" alt="개선 전, 칼국수집" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block;">
+          <div style="position: absolute; inset: auto 0px 0px; height: 55%; background: linear-gradient(rgba(5, 9, 22, 0) 0%, rgba(5, 9, 22, 0.8) 100%);"></div>
+          <span style="position: absolute; left: 20px; top: 20px; padding: 8px 16px; border-radius: 999px; background: rgb(90, 97, 119); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;">개선 전</span>
+          <figcaption style="position: absolute; left: 24px; bottom: 58px; color: rgb(255, 255, 255); font-size: 22px; font-weight: 700; letter-spacing: -0.03em;"><strong style="font-size: 32px; font-weight: 800; padding: 0px 4px; background: linear-gradient(transparent 60%, rgba(255, 255, 255, 0.26) 60%);">월 300만 원</strong> 칼국수집</figcaption>
+        <span style="position: absolute; left: 16px; right: 16px; bottom: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.9); color: rgb(61, 68, 89); font-size: 17px; font-weight: 700; letter-spacing: -0.03em; text-align: center;">차량이 그냥 지나치는 칼국수집</span></figure></div>
+        <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); z-index: 2; width: 52px; height: 52px; border-radius: 50%; background: rgb(255, 255, 255); color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 22px; font-weight: 800; box-shadow: rgba(10, 19, 48, 0.18) 0px 10px 24px;">→</span>
+        <div data-ph="a"><figure style="margin: 0px; position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: rgb(10, 19, 48); box-shadow: rgba(10, 19, 48, 0.14) 0px 18px 40px;">
+          <img src="../sections/main/03-strategy/img/exec-after.webp" alt="개선 후, 스타벅스 DT점" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block;">
+          <div style="position: absolute; inset: auto 0px 0px; height: 55%; background: linear-gradient(rgba(5, 9, 22, 0) 0%, rgba(5, 9, 22, 0.8) 100%);"></div>
+          <span style="position: absolute; left: 20px; top: 20px; padding: 8px 16px; border-radius: 999px; background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;">개선 후</span>
+          <figcaption style="position: absolute; left: 24px; bottom: 58px; color: rgb(255, 255, 255); font-size: 22px; font-weight: 700; letter-spacing: -0.03em;"><strong style="font-size: 32px; font-weight: 800; padding: 0px 4px; background: linear-gradient(transparent 60%, rgba(64, 110, 255, 0.85) 60%);">월 1,000만 원</strong> 스타벅스 DT점</figcaption>
+        <span style="position: absolute; left: 16px; right: 16px; bottom: 14px; padding: 9px 14px; border-radius: 10px; background: rgba(31, 69, 201, 0.92); color: rgb(255, 255, 255); font-size: 17px; font-weight: 700; letter-spacing: -0.03em; text-align: center;">통행 차량 + 주민이 찾아오는 드라이브스루 카페</span></figure></div>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <h2 style="margin: 0px 0px 26px; font-size: 38px; line-height: 1.3; font-weight: 500; letter-spacing: -0.045em; color: rgb(10, 19, 48);">칼국수집자리, 스타벅스 DT점 유치로<br><strong style="font-size: 46px; font-weight: 800; letter-spacing: -0.05em; color: rgb(31, 69, 201);">월 임대수익을 3배 이상</strong> <span style="font-size: 54px; font-weight: 500; letter-spacing: -0.05em;">높였습니다.</span></h2>
+        <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
+          <div data-st="0" style="position: relative; display: flex; gap: 18px; padding: 18px 22px 18px 18px; border-radius: 20px; background: rgb(245, 247, 251); border: 1.5px solid rgb(228, 232, 240);">
+          <span data-st-n="" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 17px; font-weight: 800;">1</span>
+          <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 8px;"><span style="display: flex; align-items: baseline; gap: 10px;"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: rgb(31, 69, 201);">STEP 1</span><strong style="font-size: 23px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">현장분석</strong></span><div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="padding: 7px 12px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(221, 227, 238); font-size: 16px; font-weight: 600; letter-spacing: -0.03em; color: rgb(61, 68, 89); white-space: nowrap;">6차선 대로변으로 차량 통행 많음</span><span style="padding: 7px 12px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(221, 227, 238); font-size: 16px; font-weight: 600; letter-spacing: -0.03em; color: rgb(61, 68, 89); white-space: nowrap;">인근 3천세대 아파트</span><span style="padding: 7px 12px; border-radius: 999px; background: rgb(255, 255, 255); border: 1px solid rgb(221, 227, 238); font-size: 16px; font-weight: 600; letter-spacing: -0.03em; color: rgb(61, 68, 89); white-space: nowrap;">근처 드라이브스루 이용객 확인</span></div>
+        </div></div><div data-st="1" style="position: relative; display: flex; gap: 18px; padding: 18px 22px 18px 18px; border-radius: 20px; background: rgb(245, 247, 251); border: 1.5px solid rgb(228, 232, 240);">
+          <span data-st-n="" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 17px; font-weight: 800;">2</span>
+          <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 8px;"><span style="display: flex; align-items: baseline; gap: 10px;"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: rgb(31, 69, 201);">STEP 2</span><strong style="font-size: 23px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">개선방향 기획</strong></span><p style="margin: 0px; font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: -0.03em; color: rgb(61, 68, 89);">주민과 운전자를 모두 잡을 수 있는<br><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">드라이브스루 카페</strong> 기획</p></div>
+        </div><div data-st="2" style="position: relative; display: flex; gap: 18px; padding: 18px 22px 18px 18px; border-radius: 20px; background: rgb(245, 247, 251); border: 1.5px solid rgb(228, 232, 240);">
+          <span data-st-n="" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: rgb(255, 255, 255); border: 1.5px solid rgb(201, 215, 244); color: rgb(31, 69, 201); display: grid; place-items: center; font-size: 17px; font-weight: 800;">3</span>
+          <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 8px;"><span style="display: flex; align-items: baseline; gap: 10px;"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: rgb(31, 69, 201);">STEP 3</span><strong style="font-size: 23px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);">실현</strong></span><p style="margin: 0px; font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: -0.03em; color: rgb(61, 68, 89);">스타벅스 DT점 유치<br><strong style="font-size: 26px; font-weight: 800; letter-spacing: -0.04em; color: rgb(31, 69, 201);">매각가 20억 상승</strong></p></div>
+        </div>
+        </div>
+        <div data-st="3" style="margin-top: 14px; padding: 20px 32px 14px; border-radius: 22px; background: rgb(10, 19, 48); color: rgb(255, 255, 255);">
+      <div style="display: grid; grid-template-columns: minmax(0px, 1fr) auto; gap: 36px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 20px; font-weight: 700; color: rgb(255, 255, 255);">월 임대수익 변화</span>
+          <div style="display: flex; align-items: center; gap: 20px;"><span style="width: 72px; flex: 0 0 auto; font-size: 17px; font-weight: 600; color: rgb(195, 204, 226);">개선 전</span><span style="flex: 1 1 0%; height: 34px; position: relative;"><span data-bar="" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 30%; border-radius: 8px; background: rgb(90, 107, 149); display: flex; align-items: center; padding-left: 16px; font-size: 17px; font-weight: 800; color: rgb(255, 255, 255); white-space: nowrap;">300만 원</span></span></div>
+          <div style="display: flex; align-items: center; gap: 20px;"><span style="width: 72px; flex: 0 0 auto; font-size: 17px; font-weight: 600; color: rgb(195, 204, 226);">개선 후</span><span style="flex: 1 1 0%; height: 34px; position: relative;"><span data-bar="" style="position: absolute; left: 0px; top: 0px; bottom: 0px; width: 100%; border-radius: 8px; background: linear-gradient(90deg, rgb(61, 107, 255) 0%, rgb(110, 147, 255) 100%); display: flex; align-items: center; padding-left: 16px; font-size: 17px; font-weight: 800; color: rgb(255, 255, 255); white-space: nowrap; transition-delay: 0.7s;">1,000만 원</span></span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding-left: 36px; border-left: 1px solid rgba(255, 255, 255, 0.18);">
+          <span style="font-size: 54px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: rgb(255, 255, 255); white-space: nowrap;">+700<span style="font-size: 30px; margin-left: 4px;">만 원</span></span>
+          <span style="font-size: 20px; font-weight: 600; color: rgb(157, 184, 255);">약 233% 증가</span>
+        </div>
+      </div>
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; justify-content: center;">
+        <a href="BR 성공사례-18 고양동.dc.html" class="scp6" style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: rgb(255, 255, 255);">사례 자세히 보기 <span aria-hidden="true">→</span></a>
+      </div>
+    
+      </div>
+    </div>
+  </div></div></section>
+
+
+<section data-anim="" id="cases" data-screen-label="04 Cases" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(243, 245, 249); padding: 116px max(80px, -640px + 50vw) 44px;" data-in="1">
+  <div data-fit="" style="zoom: 0.859975;">
+  <h2 style="margin: 0px 0px 26px; font-size: 60px; line-height: 1.3; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48); white-space: nowrap;">빌딩앤리치와 함께한, <strong style="font-weight: 800;">성공 사례</strong></h2>
+  <div role="group" aria-label="서비스 분류" style="display: flex; gap: 10px; margin-bottom: 28px;">
+    
+      <button aria-pressed="true" style="font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 19px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; height: 56px; padding: 0px 28px; border-radius: 999px; border: 1.5px solid rgb(10, 19, 48); background: rgb(10, 19, 48); color: rgb(255, 255, 255);"><span class="sc-interp">전체</span></button>
+    
+      <button aria-pressed="false" style="font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 19px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; height: 56px; padding: 0px 28px; border-radius: 999px; border: 1.5px solid rgb(201, 207, 219); background: rgb(255, 255, 255); color: rgb(10, 19, 48);"><span class="sc-interp">공실 해결</span></button>
+    
+      <button aria-pressed="false" style="font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 19px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; height: 56px; padding: 0px 28px; border-radius: 999px; border: 1.5px solid rgb(201, 207, 219); background: rgb(255, 255, 255); color: rgb(10, 19, 48);"><span class="sc-interp">수익개선</span></button>
+    
+      <button aria-pressed="false" style="font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 19px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; height: 56px; padding: 0px 28px; border-radius: 999px; border: 1.5px solid rgb(201, 207, 219); background: rgb(255, 255, 255); color: rgb(10, 19, 48);"><span class="sc-interp">공사 서비스</span></button>
+    
+      <button aria-pressed="false" style="font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 19px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; cursor: pointer; height: 56px; padding: 0px 28px; border-radius: 999px; border: 1.5px solid rgb(201, 207, 219); background: rgb(255, 255, 255); color: rgb(10, 19, 48);"><span class="sc-interp">매각 전략</span></button>
+    
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 20px;">
+    
+      <a href="BR 성공사례-15 서초동.dc.html" class="scp7" style="display: flex; flex-direction: column; background: rgb(255, 255, 255); border-radius: 16px; overflow: hidden; color: inherit; box-shadow: rgba(10, 19, 48, 0.04) 0px 1px 0px; transform: none; transition: box-shadow 0.3s, transform 0.3s;">
+        <div style="position: relative; height: 38vh; min-height: 260px; max-height: 420px; overflow: hidden; background: rgb(10, 19, 48);">
+          <img src="../sections/main/04-cases/img/cs-15.webp" alt="서초동 · 주택 → 고시원 1층만 차던 이면부 건물 고시원으로 공실 해결" loading="lazy" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; display: block; transform: scale(1); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);">
+          <span style="position: absolute; left: 16px; top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 19, 48, 0.82); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;"><span class="sc-interp">공실 해결</span></span>
+        </div>
+        <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px;">
+          <span style="font-size: 16px; font-weight: 700; color: rgb(31, 69, 201);"><span class="sc-interp">서초동 · 주택 → 고시원</span></span>
+          <span style="font-size: 20px; line-height: 1.45; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line; flex: 1 1 0%;"><span class="sc-interp">1층만 차던 이면부 건물
+고시원으로 공실 해결</span></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: rgb(241, 244, 252);">
+            <span style="font-size: 15px; font-weight: 700; color: rgb(90, 97, 119); white-space: nowrap;"><span class="sc-interp">연 수익률</span></span>
+            <span style="display: flex; align-items: baseline; gap: 8px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; line-height: 1.1;"><span style="font-size: 20px; color: rgb(138, 147, 168);"><span class="sc-interp">1.2%</span></span><span style="font-size: 20px; color: rgb(61, 107, 255);"><span class="sc-interp"> → </span></span><span style="font-size: 32px; color: rgb(31, 69, 201);"><span class="sc-interp">2.5%</span></span></span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="BR 성공사례-21 서초동.dc.html" class="scp7" style="display: flex; flex-direction: column; background: rgb(255, 255, 255); border-radius: 16px; overflow: hidden; color: inherit; box-shadow: rgba(10, 19, 48, 0.04) 0px 1px 0px; transform: none; transition: box-shadow 0.3s, transform 0.3s;">
+        <div style="position: relative; height: 38vh; min-height: 260px; max-height: 420px; overflow: hidden; background: rgb(10, 19, 48);">
+          <img src="../sections/main/04-cases/img/cs-21.webp" alt="서초동 · 법률사무소 맞춤 증축 법원 인근 수요에 맞춰 최대 면적으로 증축" loading="lazy" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; display: block; transform: scale(1); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);">
+          <span style="position: absolute; left: 16px; top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 19, 48, 0.82); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;"><span class="sc-interp">수익개선</span></span>
+        </div>
+        <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px;">
+          <span style="font-size: 16px; font-weight: 700; color: rgb(31, 69, 201);"><span class="sc-interp">서초동 · 법률사무소 맞춤 증축</span></span>
+          <span style="font-size: 20px; line-height: 1.45; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line; flex: 1 1 0%;"><span class="sc-interp">법원 인근 수요에 맞춰
+최대 면적으로 증축</span></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: rgb(241, 244, 252);">
+            <span style="font-size: 15px; font-weight: 700; color: rgb(90, 97, 119); white-space: nowrap;"><span class="sc-interp">연 수익률</span></span>
+            <span style="display: flex; align-items: baseline; gap: 8px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; line-height: 1.1;"><span style="font-size: 20px; color: rgb(138, 147, 168);"><span class="sc-interp">1.6%</span></span><span style="font-size: 20px; color: rgb(61, 107, 255);"><span class="sc-interp"> → </span></span><span style="font-size: 32px; color: rgb(31, 69, 201);"><span class="sc-interp">4.0%</span></span></span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="BR 성공사례-19 성수동.dc.html" class="scp7" style="display: flex; flex-direction: column; background: rgb(255, 255, 255); border-radius: 16px; overflow: hidden; color: inherit; box-shadow: rgba(10, 19, 48, 0.04) 0px 1px 0px; transform: none; transition: box-shadow 0.3s, transform 0.3s;">
+        <div style="position: relative; height: 38vh; min-height: 260px; max-height: 420px; overflow: hidden; background: rgb(10, 19, 48);">
+          <img src="../sections/main/04-cases/img/cs-19.webp" alt="성수동 · 전체 리모델링 낡은 모텔을 팝업스토어 건물로" loading="lazy" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; display: block; transform: scale(1); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);">
+          <span style="position: absolute; left: 16px; top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 19, 48, 0.82); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;"><span class="sc-interp">공사 서비스</span></span>
+        </div>
+        <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px;">
+          <span style="font-size: 16px; font-weight: 700; color: rgb(31, 69, 201);"><span class="sc-interp">성수동 · 전체 리모델링</span></span>
+          <span style="font-size: 20px; line-height: 1.45; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line; flex: 1 1 0%;"><span class="sc-interp">낡은 모텔을
+팝업스토어 건물로</span></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: rgb(241, 244, 252);">
+            <span style="font-size: 15px; font-weight: 700; color: rgb(90, 97, 119); white-space: nowrap;"><span class="sc-interp">매입 → 매각</span></span>
+            <span style="display: flex; align-items: baseline; gap: 8px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; line-height: 1.1;"><span style="font-size: 20px; color: rgb(138, 147, 168);"><span class="sc-interp">73억</span></span><span style="font-size: 20px; color: rgb(61, 107, 255);"><span class="sc-interp"> → </span></span><span style="font-size: 32px; color: rgb(31, 69, 201);"><span class="sc-interp">120억</span></span></span>
+          </div>
+        </div>
+      </a>
+    
+      <a href="BR 성공사례-22 성수동.dc.html" class="scp7" style="display: flex; flex-direction: column; background: rgb(255, 255, 255); border-radius: 16px; overflow: hidden; color: inherit; box-shadow: rgba(10, 19, 48, 0.04) 0px 1px 0px; transform: none; transition: box-shadow 0.3s, transform 0.3s;">
+        <div style="position: relative; height: 38vh; min-height: 260px; max-height: 420px; overflow: hidden; background: rgb(10, 19, 48);">
+          <img src="../sections/main/04-cases/img/cs-22.webp" alt="성수동 · 주차장 확보 주차장을 확보해 가치를 높인 뒤 매각" loading="lazy" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; display: block; transform: scale(1); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);">
+          <span style="position: absolute; left: 16px; top: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 19, 48, 0.82); color: rgb(255, 255, 255); font-size: 15px; font-weight: 800;"><span class="sc-interp">매각 전략</span></span>
+        </div>
+        <div style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px;">
+          <span style="font-size: 16px; font-weight: 700; color: rgb(31, 69, 201);"><span class="sc-interp">성수동 · 주차장 확보</span></span>
+          <span style="font-size: 20px; line-height: 1.45; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48); white-space: pre-line; flex: 1 1 0%;"><span class="sc-interp">주차장을 확보해
+가치를 높인 뒤 매각</span></span>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: rgb(241, 244, 252);">
+            <span style="font-size: 15px; font-weight: 700; color: rgb(90, 97, 119); white-space: nowrap;"><span class="sc-interp">매입 → 매각</span></span>
+            <span style="display: flex; align-items: baseline; gap: 8px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; line-height: 1.1;"><span style="font-size: 20px; color: rgb(138, 147, 168);"><span class="sc-interp">52억</span></span><span style="font-size: 20px; color: rgb(61, 107, 255);"><span class="sc-interp"> → </span></span><span style="font-size: 32px; color: rgb(31, 69, 201);"><span class="sc-interp">127억</span></span></span>
+          </div>
+        </div>
+      </a>
+    
+  </div>
+  <div style="display: flex; justify-content: center; margin-top: 30px;">
+    <a href="BR 성공사례.dc.html" class="scp8" style="display: flex; align-items: center; gap: 12px; height: 64px; padding: 0px 40px; border-radius: 999px; border: 1.5px solid rgb(10, 19, 48); background: rgb(255, 255, 255); color: rgb(10, 19, 48); font-size: 20px; font-weight: 800;">전체 성공 사례 보기 <span aria-hidden="true">→</span></a>
+  </div>
+  </div></section>
+
+
+<section data-anim="" id="solutions" data-screen-label="05 Solutions" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 108px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 1;">
+    <h2 data-rv="" style="margin: 0px 0px 100px; font-size: 60px; line-height: 1.3; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;"><strong style="font-weight: 800;">고민에 맞는 <span style="color: rgb(31, 69, 201);">해결책</span></strong>을 찾아보세요.</h2>
+    <div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 28px;">
+      <a data-rv="" href="BR 솔루션-공실임대수익.dc.html" class="scp9" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 36px 40px; border-radius: 28px; background: rgb(244, 246, 250); border: 1.5px solid rgb(227, 232, 242); color: rgb(10, 19, 48); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s, box-shadow 0.35s, border-color 0.35s, background 0.35s, opacity 0.8s;">
+        <span aria-hidden="true" style="width: 132px; height: 132px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.08) 0px 10px 26px; display: grid; place-items: center;">
+          <img src="../sections/main/05-solutions/img/ic-vacancy.webp" alt="" style="width: 88px; height: 88px; object-fit: contain; display: block;">
+        </span>
+        <strong style="margin-top: 30px; font-size: 34px; line-height: 1.3; font-weight: 800; letter-spacing: -0.045em;">공실·임대수익 개선</strong>
+        <span style="margin-top: 14px; font-size: 20px; line-height: 1.6; font-weight: 500; letter-spacing: -0.02em; color: rgb(61, 68, 89);">공실이 길어지거나,<br>임대수익이 낮다면?</span>
+        <span style="margin-top: 30px; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0px 28px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 18px; font-weight: 800;">자세히 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a data-rv="" href="BR 솔루션-공사서비스.dc.html" class="scp9" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 36px 40px; border-radius: 28px; background: rgb(244, 246, 250); border: 1.5px solid rgb(227, 232, 242); color: rgb(10, 19, 48); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s, box-shadow 0.35s, border-color 0.35s, background 0.35s, opacity 0.8s;">
+        <span aria-hidden="true" style="width: 132px; height: 132px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.08) 0px 10px 26px; display: grid; place-items: center;">
+          <img src="../sections/main/05-solutions/img/ic-remodel.webp" alt="" style="width: 80px; height: 80px; object-fit: contain; display: block;">
+        </span>
+        <strong style="margin-top: 30px; font-size: 34px; line-height: 1.3; font-weight: 800; letter-spacing: -0.045em;">리모델링·공사</strong>
+        <span style="margin-top: 14px; font-size: 20px; line-height: 1.6; font-weight: 500; letter-spacing: -0.02em; color: rgb(61, 68, 89);">낡은 건물,<br>어떻게 바꿔야 할까요?</span>
+        <span style="margin-top: 30px; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0px 28px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 18px; font-weight: 800;">자세히 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a data-rv="" href="BR 솔루션-매각전략.dc.html" class="scp9" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 36px 40px; border-radius: 28px; background: rgb(244, 246, 250); border: 1.5px solid rgb(227, 232, 242); color: rgb(10, 19, 48); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s, box-shadow 0.35s, border-color 0.35s, background 0.35s, opacity 0.8s;">
+        <span aria-hidden="true" style="width: 132px; height: 132px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.08) 0px 10px 26px; display: grid; place-items: center;">
+          <img src="../sections/main/05-solutions/img/ic-sale.webp" alt="" style="width: 80px; height: 80px; object-fit: contain; display: block;">
+        </span>
+        <strong style="margin-top: 30px; font-size: 34px; line-height: 1.3; font-weight: 800; letter-spacing: -0.045em;">매각 전략</strong>
+        <span style="margin-top: 14px; font-size: 20px; line-height: 1.6; font-weight: 500; letter-spacing: -0.02em; color: rgb(61, 68, 89);">팔리지 않는 건물,<br>어떻게 팔까요?</span>
+        <span style="margin-top: 30px; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0px 28px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 18px; font-weight: 800;">자세히 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="expert" data-screen-label="06 Expert" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px; border-top: 1px solid rgb(238, 241, 246);" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 0.804512;">
+    <h2 data-rv="" style="margin: 0px 0px 84px; font-size: 56px; line-height: 1.3; font-weight: 800; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;">내 건물에 맞는 수익 개선안,<br><span style="font-size: 68px; color: rgb(31, 69, 201);">전문가 무료 브리핑</span></h2>
+    <div data-rv="" style="position: relative; width: 100%; transition-delay: 0.15s;">
+      <div aria-hidden="true" style="position: absolute; left: 0px; right: 0px; top: 0px; height: 400px; border-radius: 28px; background: linear-gradient(rgb(245, 248, 254) 0%, rgb(228, 235, 250) 55%, rgb(203, 216, 243) 100%); box-shadow: rgba(10, 19, 48, 0.1) 0px 30px 70px, rgba(31, 69, 201, 0.06) 0px 0px 0px 1px inset;"></div>
+      <div aria-hidden="true" style="position: absolute; left: 0px; right: 0px; top: 0px; height: 400px; border-radius: 28px; background: radial-gradient(70% 90% at 50% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);"></div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 0px 40px; padding: 0px 44px;">
+      
+        <figure style="margin: 0px; display: flex; flex-direction: column; align-items: center;">
+          <div style="position: relative; width: 100%; height: 400px;">
+            
+              <img src="../sections/main/06-expert/img/expert-yoo-n.webp" alt="유현우 대표" style="position: absolute; bottom: 0px; left: 50%; transform: translateX(calc(-50% + 0px)); height: 392px; width: auto; max-width: none; display: block;">
+            
+            
+          </div>
+          <span style="margin-top: 22px; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: rgb(10, 19, 48);"><span class="sc-interp">유현우 대표</span></span>
+          <span style="margin-top: 4px; font-size: 32px; font-weight: 800; letter-spacing: -0.045em; color: rgb(31, 69, 201);"><span class="sc-interp">부동산 전문가</span></span>
+        </figure>
+      
+        <figure style="margin: 0px; display: flex; flex-direction: column; align-items: center;">
+          <div style="position: relative; width: 100%; height: 400px;">
+            
+              <img src="../sections/main/06-expert/img/expert-yang-n.webp" alt="양도용 대표" style="position: absolute; bottom: 0px; left: 50%; transform: translateX(calc(-50% + 36px)); height: 392px; width: auto; max-width: none; display: block;">
+            
+            
+          </div>
+          <span style="margin-top: 22px; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: rgb(10, 19, 48);"><span class="sc-interp">양도용 대표</span></span>
+          <span style="margin-top: 4px; font-size: 32px; font-weight: 800; letter-spacing: -0.045em; color: rgb(31, 69, 201);"><span class="sc-interp">세무 전문가</span></span>
+        </figure>
+      
+        <figure style="margin: 0px; display: flex; flex-direction: column; align-items: center;">
+          <div style="position: relative; width: 100%; height: 400px;">
+            
+              <img src="../sections/main/06-expert/img/expert-ryu-n.webp" alt="류정민 대표" style="position: absolute; bottom: 0px; left: 50%; transform: translateX(calc(-50% + 0px)); height: 392px; width: auto; max-width: none; display: block;">
+            
+            
+          </div>
+          <span style="margin-top: 22px; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: rgb(10, 19, 48);"><span class="sc-interp">류정민 대표</span></span>
+          <span style="margin-top: 4px; font-size: 32px; font-weight: 800; letter-spacing: -0.045em; color: rgb(31, 69, 201);"><span class="sc-interp">설계 전문가</span></span>
+        </figure>
+      
+        <figure style="margin: 0px; display: flex; flex-direction: column; align-items: center;">
+          <div style="position: relative; width: 100%; height: 400px;">
+            
+              <img src="../sections/main/06-expert/img/expert-jung-n.webp" alt="정상철 본부장" style="position: absolute; bottom: 0px; left: 50%; transform: translateX(calc(-50% + 0px)); height: 392px; width: auto; max-width: none; display: block;">
+            
+            
+          </div>
+          <span style="margin-top: 22px; font-size: 24px; font-weight: 800; letter-spacing: -0.035em; color: rgb(10, 19, 48);"><span class="sc-interp">정상철 본부장</span></span>
+          <span style="margin-top: 4px; font-size: 32px; font-weight: 800; letter-spacing: -0.045em; color: rgb(31, 69, 201);"><span class="sc-interp">건축 전문가</span></span>
+        </figure>
+      
+      </div>
+    </div>
+    <div data-rv="" style="margin-top: 56px; width: 100%; max-width: 1000px; padding: 20px 20px 20px 44px; border-radius: 999px; background: rgb(10, 19, 48); display: flex; align-items: center; justify-content: space-between; gap: 32px; transition-delay: 0.5s;">
+      <p style="margin: 0px; font-size: 25px; line-height: 1.45; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255);">건물 수익 개선 방향을 <strong style="font-weight: 800; color: rgb(91, 134, 255);">무료 브리핑</strong> 해드립니다.</p>
+      <a href="#free" class="scpa" style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0px 32px; border-radius: 999px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); font-size: 19px; font-weight: 800;">무료 건물 진단 신청 <span aria-hidden="true">→</span></a>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="process" data-screen-label="07 Process" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(243, 245, 249); padding: 120px max(80px, -640px + 50vw) 60px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; align-items: center; zoom: 0.914249;">
+    <h2 data-rv="" style="margin: 0px 0px 88px; font-size: 60px; line-height: 1.3; font-weight: 300; letter-spacing: -0.05em; color: rgb(10, 19, 48); text-align: center;">최적의 전략으로,<br><strong style="font-weight: 800;">건물의 가치를 되살립니다.</strong></h2>
+    <ol style="list-style: none; margin: 0px; padding: 0px; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 20px;">
+      
+        <li style="display: flex; flex-direction: column; gap: 20px;">
+          <span data-rv="" style="display: grid; place-items: center; height: 64px; margin-right: -34px; padding-right: 30px; clip-path: polygon(0px 0px, calc(100% - 30px) 0px, 100% 50%, calc(100% - 30px) 100%, 0px 100%, 22px 50%); background: rgb(214, 224, 255); color: rgb(10, 19, 48); font-size: 22px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; transition-delay: 0.1s;"><span>STEP <span class="sc-interp">01</span></span></span>
+          <div data-rv="" style="flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 38px 24px 36px; border-radius: 24px; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.06) 0px 14px 36px; transition-delay: 0.2s;">
+            <span style="width: 140px; height: 140px; border-radius: 50%; background: rgb(234, 240, 255); display: grid; place-items: center;"><svg width="78" height="78" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h22v15" stroke="#0A1330"></path><path d="M9 5v36h14" stroke="#0A1330"></path><path d="M14 13h7M14 19h11M14 25h4" stroke="#0A1330"></path><path d="M31 38a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="#1F45C9"></path><path d="M37 36l6 6" stroke="#1F45C9"></path></svg></span>
+            <span style="margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span class="sc-interp">현황분석</span></span>
+            <span style="font-size: 18px; line-height: 1.6; font-weight: 500; color: rgb(61, 68, 89); white-space: pre-line;"><span class="sc-interp">상권, 건물, 임대 현황을
+함께 살핍니다.</span></span>
+          </div>
+        </li>
+      
+        <li style="display: flex; flex-direction: column; gap: 20px;">
+          <span data-rv="" style="display: grid; place-items: center; height: 64px; margin-right: -34px; padding-right: 30px; clip-path: polygon(0px 0px, calc(100% - 30px) 0px, 100% 50%, calc(100% - 30px) 100%, 0px 100%, 22px 50%); background: rgb(169, 188, 245); color: rgb(10, 19, 48); font-size: 22px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; transition-delay: 0.25s;"><span>STEP <span class="sc-interp">02</span></span></span>
+          <div data-rv="" style="flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 38px 24px 36px; border-radius: 24px; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.06) 0px 14px 36px; transition-delay: 0.35s;">
+            <span style="width: 140px; height: 140px; border-radius: 50%; background: rgb(234, 240, 255); display: grid; place-items: center;"><svg width="78" height="78" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 30a11 11 0 1 1 14 0c-1.6 1.3-2 2.6-2 4.5h-10c0-1.9-.4-3.2-2-4.5z" stroke="#1F45C9"></path><path d="M19 39h10M21 43h6" stroke="#0A1330"></path><path d="M24 22v8M20 22l4 4 4-4" stroke="#1F45C9"></path></svg></span>
+            <span style="margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span class="sc-interp">개선 방향 기획</span></span>
+            <span style="font-size: 18px; line-height: 1.6; font-weight: 500; color: rgb(61, 68, 89); white-space: pre-line;"><span class="sc-interp">수요에 맞는 용도와
+공간을 기획합니다.</span></span>
+          </div>
+        </li>
+      
+        <li style="display: flex; flex-direction: column; gap: 20px;">
+          <span data-rv="" style="display: grid; place-items: center; height: 64px; margin-right: -34px; padding-right: 30px; clip-path: polygon(0px 0px, calc(100% - 30px) 0px, 100% 50%, calc(100% - 30px) 100%, 0px 100%, 22px 50%); background: rgb(79, 111, 214); color: rgb(255, 255, 255); font-size: 22px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; transition-delay: 0.4s;"><span>STEP <span class="sc-interp">03</span></span></span>
+          <div data-rv="" style="flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 38px 24px 36px; border-radius: 24px; background: rgb(255, 255, 255); box-shadow: rgba(10, 19, 48, 0.06) 0px 14px 36px; transition-delay: 0.5s;">
+            <span style="width: 140px; height: 140px; border-radius: 50%; background: rgb(234, 240, 255); display: grid; place-items: center;"><svg width="78" height="78" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h32v28H8z" stroke="#0A1330"></path><path d="M8 20h32" stroke="#0A1330"></path><path d="M16 7v8M32 7v8" stroke="#0A1330"></path><path d="M17 30l5 5 9-9" stroke="#1F45C9"></path></svg></span>
+            <span style="margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(10, 19, 48);"><span class="sc-interp">실행 계획</span></span>
+            <span style="font-size: 18px; line-height: 1.6; font-weight: 500; color: rgb(61, 68, 89); white-space: pre-line;"><span class="sc-interp">자금, 세무, 금융, 공사,
+임차 계획을 수립합니다.</span></span>
+          </div>
+        </li>
+      
+        <li style="display: flex; flex-direction: column; gap: 20px;">
+          <span data-rv="" style="display: grid; place-items: center; height: 64px; margin-right: 0px; padding-right: 30px; clip-path: polygon(0px 0px, calc(100% - 30px) 0px, 100% 50%, calc(100% - 30px) 100%, 0px 100%, 22px 50%); background: rgb(31, 69, 201); color: rgb(255, 255, 255); font-size: 22px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; transition-delay: 0.55s;"><span>STEP <span class="sc-interp">04</span></span></span>
+          <div data-rv="" style="flex: 1 1 0%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 38px 24px 36px; border-radius: 24px; background: rgb(31, 69, 201); box-shadow: rgba(10, 19, 48, 0.06) 0px 14px 36px; transition-delay: 0.65s;">
+            <span style="width: 140px; height: 140px; border-radius: 50%; background: rgb(255, 255, 255); display: grid; place-items: center;"><svg width="78" height="78" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V20h16v22" stroke="#0A1330"></path><path d="M4 42h40" stroke="#0A1330"></path><path d="M13 26h6M13 32h6M13 38h6" stroke="#0A1330"></path><path d="M28 30l7-8 5 5 6-9" stroke="#1F45C9"></path><path d="M40 18h6v6" stroke="#1F45C9"></path></svg></span>
+            <span style="margin-top: 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; color: rgb(255, 255, 255);"><span class="sc-interp">건물 가치 개선</span></span>
+            <span style="font-size: 18px; line-height: 1.6; font-weight: 500; color: rgba(255, 255, 255, 0.9); white-space: pre-line;"><span class="sc-interp">설계, 공사, 임차인 유치까지
+연결합니다.</span></span>
+          </div>
+        </li>
+      
+    </ol>
+    <a data-rv="" href="BR 서비스안내 v4.dc.html" class="scp3" style="margin-top: 44px; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0px 40px; border-radius: 999px; background: rgb(10, 19, 48); color: rgb(255, 255, 255); font-size: 20px; font-weight: 800; transition-delay: 0.6s;">서비스 안내 자세히 보기 <span aria-hidden="true">→</span></a>
+  </div></section>
+
+
+<section data-anim="" id="reviews" data-screen-label="08 Reviews" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: radial-gradient(60% 70% at 85% 10%, rgba(46, 84, 214, 0.35) 0%, rgba(46, 84, 214, 0) 60%), radial-gradient(50% 60% at 10% 100%, rgba(91, 134, 255, 0.18) 0%, rgba(91, 134, 255, 0) 60%), rgb(10, 19, 48); padding: 120px 0px 64px;" data-in="1">
+  <div data-fit="" style="display: flex; flex-direction: column; gap: 56px; zoom: 1;">
+    <div data-rv="" style="padding: 0px max(80px, -640px + 50vw); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;">
+      <h2 style="margin: 0px; font-size: 60px; line-height: 1.3; font-weight: 300; letter-spacing: -0.05em; color: rgb(255, 255, 255);">건물주님들이 직접 남긴,<br><strong style="font-weight: 800; color: rgb(255, 255, 255);">후기</strong></h2>
+      
+    </div>
+    <div data-rv="" style="overflow: hidden; mask-image: linear-gradient(90deg, transparent, rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, transparent); transition-delay: 0.15s;">
+      <div class="scpb" style="display: flex; width: max-content; animation: 150s linear 0s infinite normal none running brMarquee; padding: 12px 0px;">
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-상세.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">사무실로만 보던 건물이었는데, 생각지 못한 방향을 찾아주셔서 더 높은 수익률을 얻을 수 있었어요!</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-01.webp" alt="서울 소공동 15층 오피스를 호스텔로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">소공동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-02 화곡동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">업종이 섞여 애매하던 건물이 학원 들이기 좋은 건물로 바뀌었어요. 어떤 임차인을 받을지부터 정해준 게 가장 컸습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-02.webp" alt="화곡동 노후 상가, 학원 건물이 되다" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">화곡동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-06 연희동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">신경쓸게 한두개가 아니였는데, 한번에 해결해주셨어요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-06.webp" alt="3층 상가주택의 진가를 찾다" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">연희동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-15 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">1층 밖에 임대가 안채워지는 건물, 도대체 뭐가 문제인지 막막했었죠.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-15.webp" alt="주택에서 고시원으로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-16 신사동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">왜 늘 같은 수익에 안주하고 있었을까요? 제가 놓치고 있는게 많다는걸 전문가분들을 통해 깨달았습니다!</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-16.webp" alt="확장하는 상권을 분석하여 메디컬 업종으로 변경" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">신사동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-17 연남동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">주변 상권에 맞춰 젊은 층이 좋아할 공간이 완성되니까 선택이 옳았음을 느낍니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-17.webp" alt="연남동 프랜차이즈" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">연남동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-18 고양동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">대형 프랜차이즈 유치가 가능할지 걱정도 했었지만, 전문가의 제안으로 생각을 바꿨습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-18.webp" alt="월 300만 칼국수집에서, 월 1,000만 스타벅스로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">고양동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-19 성수동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">큰 돈 들여 다 뒤집는 줄 알았어요. 그런데 필요한 것만 정확히 고치니 임차가 먼저 풀리고, 매각은 덤처럼 따라왔습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-19.webp" alt="낡은 모텔건물로, 시세차익 47억" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">성수동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-20 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">낡은 건물의 공실이 점점 두려웠고, 그래서 더 큰 변화를 선택할 수밖에 없었습니다. 불안이 저를 움직이게 했고 희망을 가져왔습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-20.webp" alt="노후된 상가 건물을 통임대 사옥으로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-21 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">건물의 수익률을 더 높힐 수 있다고 해서 찾아왔습니다. 결국 저와 전문가의 선택이 옳았다는걸 결과로 증명했습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-21.webp" alt="교대역 상권 최대 면적, 최대 수익" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-22 성수동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">누구나 건물로 성공하는건 아니잖아요? 전 살아남을 투자를 하고 싶었고, 원하는 수익을 얻을 수 있었습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-22.webp" alt="수요에 맞는 주차장 확보로, 매가 55억 상승" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">성수동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-23 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">수고는 덜고 수익은 극대화 할 수 있었어요. 그런데 이걸 혼자 할 생각을 하다니 말도 안되는거죠.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-23.webp" alt="근린생활시설로 용도변경" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-24 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">제 건물에 그대로 사용가능한게 있을지 몰랐어요. 임대단가 목표를 바라만 볼 줄 알았는데, 실현되는 걸 보니 다음에도 맡기고 싶네요</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-24.webp" alt="입지와 구조는 충분했다. 필요한 건 리뉴얼" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-25 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">외관을 바꿔도 임대가 안 되면 어쩌나, ’보여주기식 공사’가 될까 걱정이 앞섭니다. 그런데 경험있는 분께 맡기니 그런 걱정은 사라졌습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-25.webp" alt="한계를 벗어나 수요가 이해되는 건물로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-26 역삼동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">공실 때문에 고민이 많았는데, 진작에 컨설팅 받을 걸 그랬어요</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-26.webp" alt="역삼 한복판 건물, 공실률 75%인 원인" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">역삼동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-27 화양동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">골목이라도 선택받을 수 있나요? 이 근본적인 질문에 대한 해답을 내려 주셨습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-27.webp" alt="건대입구역, 먹자골목 이면부 임대 역전 시나리오" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">건대입구역 인근 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-28 삼성동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">코엑스 옆이라는 입지는 확실한데, 건물이 그 입지를 못 받쳐 준다는 말이 계속 마음에 남습니다. 이번엔 확실히 바꾸고 싶었어요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-28.webp" alt="삼성동 같은 주소, 임대가 이해되는 건물로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">삼성동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-29 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">다시 해보니 깨달았습니다. 괜히 이것저것 붙이던 비효율을 덜어내자 리스크가 눈에 띄게 줄었습니다. 남은 건 깔끔해진 평면 덕분에 더 넓게 쓸 수 있는 면적, 그리고 시장이 납득하는 더 높은 단가였습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-29.webp" alt="좋은 자리의 조건, 좋은 임대의 문법으로 완성하는 컨설팅" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-30 번동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">철거와 신축이라는게 처음엔 두려웠지만, 솔루션 전략과 결과를 보니 확신이 생겼습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-30.webp" alt="최대 면적, 최대 수익" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">번동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-31 신당동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">시장에서 답을 얻고 오피스로 방향을 바꾸니 임대수익이 개선되었습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-31.webp" alt="신당동 오피스 빌딩" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">신당동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-32 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">건물에 가려져 공실문제가 심각했는데, 중요한 건 입지에 맞는 접근방법이라는 걸 깨달았습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-32.webp" alt="논현동 고시원 신축" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-34 양재동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">낡은 상가로 더는 버티기 어렵단걸 알고, 맡기게 되었습니다. 다시 진행한다면 망설이지 않을거 같네요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-34.webp" alt="투자는 타이밍! 양재동 고시원" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">양재동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-상세.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">사무실로만 보던 건물이었는데, 생각지 못한 방향을 찾아주셔서 더 높은 수익률을 얻을 수 있었어요!</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-01.webp" alt="서울 소공동 15층 오피스를 호스텔로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">소공동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-02 화곡동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">업종이 섞여 애매하던 건물이 학원 들이기 좋은 건물로 바뀌었어요. 어떤 임차인을 받을지부터 정해준 게 가장 컸습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-02.webp" alt="화곡동 노후 상가, 학원 건물이 되다" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">화곡동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-06 연희동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">신경쓸게 한두개가 아니였는데, 한번에 해결해주셨어요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-06.webp" alt="3층 상가주택의 진가를 찾다" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">연희동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-15 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">1층 밖에 임대가 안채워지는 건물, 도대체 뭐가 문제인지 막막했었죠.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-15.webp" alt="주택에서 고시원으로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-16 신사동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">왜 늘 같은 수익에 안주하고 있었을까요? 제가 놓치고 있는게 많다는걸 전문가분들을 통해 깨달았습니다!</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-16.webp" alt="확장하는 상권을 분석하여 메디컬 업종으로 변경" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">신사동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-17 연남동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">주변 상권에 맞춰 젊은 층이 좋아할 공간이 완성되니까 선택이 옳았음을 느낍니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-17.webp" alt="연남동 프랜차이즈" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">연남동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-18 고양동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">대형 프랜차이즈 유치가 가능할지 걱정도 했었지만, 전문가의 제안으로 생각을 바꿨습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-18.webp" alt="월 300만 칼국수집에서, 월 1,000만 스타벅스로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">고양동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-19 성수동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">큰 돈 들여 다 뒤집는 줄 알았어요. 그런데 필요한 것만 정확히 고치니 임차가 먼저 풀리고, 매각은 덤처럼 따라왔습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-19.webp" alt="낡은 모텔건물로, 시세차익 47억" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">성수동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-20 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">낡은 건물의 공실이 점점 두려웠고, 그래서 더 큰 변화를 선택할 수밖에 없었습니다. 불안이 저를 움직이게 했고 희망을 가져왔습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-20.webp" alt="노후된 상가 건물을 통임대 사옥으로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-21 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">건물의 수익률을 더 높힐 수 있다고 해서 찾아왔습니다. 결국 저와 전문가의 선택이 옳았다는걸 결과로 증명했습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-21.webp" alt="교대역 상권 최대 면적, 최대 수익" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-22 성수동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">누구나 건물로 성공하는건 아니잖아요? 전 살아남을 투자를 하고 싶었고, 원하는 수익을 얻을 수 있었습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-22.webp" alt="수요에 맞는 주차장 확보로, 매가 55억 상승" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">성수동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-23 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">수고는 덜고 수익은 극대화 할 수 있었어요. 그런데 이걸 혼자 할 생각을 하다니 말도 안되는거죠.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-23.webp" alt="근린생활시설로 용도변경" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-24 서초동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">제 건물에 그대로 사용가능한게 있을지 몰랐어요. 임대단가 목표를 바라만 볼 줄 알았는데, 실현되는 걸 보니 다음에도 맡기고 싶네요</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-24.webp" alt="입지와 구조는 충분했다. 필요한 건 리뉴얼" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">서초동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-25 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">외관을 바꿔도 임대가 안 되면 어쩌나, ’보여주기식 공사’가 될까 걱정이 앞섭니다. 그런데 경험있는 분께 맡기니 그런 걱정은 사라졌습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-25.webp" alt="한계를 벗어나 수요가 이해되는 건물로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-26 역삼동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">공실 때문에 고민이 많았는데, 진작에 컨설팅 받을 걸 그랬어요</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-26.webp" alt="역삼 한복판 건물, 공실률 75%인 원인" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">역삼동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-27 화양동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">골목이라도 선택받을 수 있나요? 이 근본적인 질문에 대한 해답을 내려 주셨습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-27.webp" alt="건대입구역, 먹자골목 이면부 임대 역전 시나리오" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">건대입구역 인근 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-28 삼성동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">코엑스 옆이라는 입지는 확실한데, 건물이 그 입지를 못 받쳐 준다는 말이 계속 마음에 남습니다. 이번엔 확실히 바꾸고 싶었어요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-28.webp" alt="삼성동 같은 주소, 임대가 이해되는 건물로" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">삼성동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-29 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">다시 해보니 깨달았습니다. 괜히 이것저것 붙이던 비효율을 덜어내자 리스크가 눈에 띄게 줄었습니다. 남은 건 깔끔해진 평면 덕분에 더 넓게 쓸 수 있는 면적, 그리고 시장이 납득하는 더 높은 단가였습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-29.webp" alt="좋은 자리의 조건, 좋은 임대의 문법으로 완성하는 컨설팅" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-30 번동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">철거와 신축이라는게 처음엔 두려웠지만, 솔루션 전략과 결과를 보니 확신이 생겼습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-30.webp" alt="최대 면적, 최대 수익" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">번동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-31 신당동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">시장에서 답을 얻고 오피스로 방향을 바꾸니 임대수익이 개선되었습니다.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-31.webp" alt="신당동 오피스 빌딩" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">신당동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-32 논현동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">건물에 가려져 공실문제가 심각했는데, 중요한 건 입지에 맞는 접근방법이라는 걸 깨달았습니다</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-32.webp" alt="논현동 고시원 신축" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">논현동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+          <div style="flex: 0 0 auto; width: 520px; margin-right: 28px;">
+            <a href="BR 성공사례-34 양재동.dc.html" class="scpc" style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; padding: 44px 44px 34px; display: flex; flex-direction: column; color: rgb(255, 255, 255); text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(0, 0, 0, 0.25) 0px 24px 60px; transition: transform 0.35s, border-color 0.35s, background 0.35s;">
+              <svg aria-hidden="true" width="44" height="34" viewBox="0 0 44 34" style="display: block; flex: 0 0 auto;"><path d="M0 34V20.4C0 9.4 5.6 2.6 16.8 0l2 4.6C12.4 6.6 9.4 10.4 9 16h9v18H0zm25 0V20.4C25 9.4 30.6 2.6 41.8 0l2 4.6C37.4 6.6 34.4 10.4 34 16h9v18H25z" fill="#5B86FF"></path></svg>
+              <p style="margin: 26px 0px 0px; flex: 1 1 0%; font-size: 26px; line-height: 1.62; font-weight: 500; letter-spacing: -0.035em; color: rgb(255, 255, 255); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;"><span class="sc-interp">낡은 상가로 더는 버티기 어렵단걸 알고, 맡기게 되었습니다. 다시 진행한다면 망설이지 않을거 같네요.</span></p>
+              <div style="display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <img src="../sections/main/08-reviews/img/cs-34.webp" alt="투자는 타이밍! 양재동 고시원" loading="lazy" style="flex: 0 0 auto; width: 92px; height: 92px; border-radius: 18px; object-fit: cover; display: block; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px;">
+                <span style="flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: rgb(255, 255, 255);"><span class="sc-interp">양재동 건물주</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.55);">관련 성공사례 보기</span></span>
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); display: grid; place-items: center; color: rgb(255, 255, 255); font-size: 17px;">→</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div></section>
+
+
+<section data-anim="" id="free" data-screen-label="09 Inquiry" style="position: relative; height: 100vh; min-height: 700px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: rgb(10, 19, 48); color: rgb(255, 255, 255); padding: 120px max(80px, -640px + 50vw) 56px;" data-in="1">
+  <div data-fit="" style="display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.05fr); gap: 72px; align-items: center; zoom: 1;">
+    <div data-rv="" style="display: flex; flex-direction: column; gap: 36px;">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <h2 style="margin: 0px; font-size: 48px; line-height: 1.35; font-weight: 300; letter-spacing: -0.05em;"><span style="white-space: nowrap;">공실, 낮은 수익, 활용 고민</span><br><strong style="font-weight: 800; white-space: nowrap;"><span style="color: rgb(91, 134, 255);">건물의 상황부터</span> 들려주세요.</strong></h2>
+        <p style="margin: 0px; font-size: 22px; line-height: 1.7; color: rgb(195, 204, 226);">현재 고민을 알려주시면,<br>무엇부터 검토하면 좋을지 함께 정리해드립니다.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, 0.16);">
+        <a href="tel:02-356-1240" class="scpd" style="display: flex; align-items: center; gap: 24px; padding: 20px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255);"><span style="width: 96px; font-size: 18px; color: rgb(195, 204, 226);">전화 상담</span><span style="font-size: 32px; font-weight: 700; letter-spacing: -0.01em;">02-356-1240</span></a>
+        <a href="tel:010-9504-9659" class="scpd" style="display: flex; align-items: center; gap: 24px; padding: 20px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255);"><span style="width: 96px; font-size: 18px; color: rgb(195, 204, 226);">휴대전화</span><span style="font-size: 32px; font-weight: 700; letter-spacing: -0.01em;">010-9504-9659</span></a>
+      </div>
+      <a href="https://open.kakao.com/o/sSVv7lSi" class="scpe" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: rgb(254, 229, 0); color: rgb(25, 22, 0); padding: 17px 28px; border-radius: 999px; font-size: 19px; font-weight: 700;"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1C5.9 1 1 4.9 1 9.7c0 3.1 2 5.8 5.1 7.3l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.8S18.1 1 12 1z" fill="#191600"></path></svg>카카오톡으로 상담하기</a>
+    </div>
+    <div data-rv="" style="background: rgb(255, 255, 255); color: rgb(10, 19, 48); border-radius: 24px; padding: 38px 40px; box-shadow: rgba(0, 0, 0, 0.25) 0px 24px 60px; transition-delay: 0.15s;">
+      
+      
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">내 건물 무료 진단 신청</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px;">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">성함<input placeholder="성함" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">연락처<input placeholder="010-0000-0000" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">건물 위치<input placeholder="시, 구, 동 또는 건물 주소" style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px;"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">고민 유형<select style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px; appearance: auto;"><option value="건물종합진단"><span class="sc-interp">건물종합진단</span></option><option value="개발방향검토"><span class="sc-interp">개발방향검토</span></option><option value="용도전환"><span class="sc-interp">용도전환</span></option><option value="공실·임대수익개선"><span class="sc-interp">공실·임대수익개선</span></option><option value="리모델링·증축 검토"><span class="sc-interp">리모델링·증축 검토</span></option><option value="신축 검토"><span class="sc-interp">신축 검토</span></option><option value="매각전략"><span class="sc-interp">매각전략</span></option><option value="기타"><span class="sc-interp">기타</span></option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 17px; font-weight: 700; color: rgb(10, 19, 48);">처음 알게 된 경로<select style="font-style: inherit; font-variant: inherit; font-weight: 400; font-stretch: inherit; font-size: 18px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; padding: 15px 18px; border: 1px solid rgb(221, 226, 234); border-radius: 12px; background: rgb(255, 255, 255); color: rgb(10, 19, 48); outline: none; width: 100%; min-width: 0px; appearance: auto;"><option value="" selected="">선택해 주세요</option><option>네이버 검색</option><option>네이버 블로그</option><option>유튜브</option><option>AI 검색 (챗GPT,제미나이 등)</option><option>카카오톡 오픈채팅방</option><option>지인 소개</option><option>기타</option></select></label>
+          <button style="font: inherit; cursor: pointer; background: none; border: 0px; padding: 0px; display: flex; align-items: flex-start; gap: 12px; text-align: left;">
+            <span style="flex: 0 0 auto; width: 24px; height: 24px; border-radius: 6px; border: 2px solid rgb(174, 184, 201); background: rgb(255, 255, 255); color: rgb(255, 255, 255); display: grid; place-items: center; font-size: 14px; font-weight: 800;"><span class="sc-interp"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600; color: rgb(10, 19, 48);">개인정보 수집 및 이용에 동의합니다. (필수)</span><span style="font-size: 15px; color: rgb(90, 97, 119); line-height: 1.5;">수집 항목: 성함, 연락처, 건물 위치, 고민 유형 · 이용 목적: 상담 회신 · 보유 기간: 상담 종료 후 1년</span></span>
+          </button>
+          
+          <button class="scpf" style="border: 0px; cursor: pointer; font-style: inherit; font-variant: inherit; font-weight: 800; font-stretch: inherit; font-size: 20px; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; background: rgb(31, 69, 201); color: rgb(255, 255, 255); padding: 20px; border-radius: 999px;">무료 진단 신청하기 →</button>
+        </div>
+      
+    </div>
+  </div></section>
+
+<script>
+/* 빌딩앤리치 공통 스크립트 (아임웹: 환경설정 > SEO/헤더설정 > Body 코드에 <script>로 한 번만 넣기)
+   1) 등장 애니메이션: data-anim 이 붙은 섹션이 화면에 들어오면 data-in="1" 을 붙임
+   2) 화면 맞춤: data-fit 영역이 섹션 높이보다 크면 비율을 줄여서 한 화면에 들어가게 함
+   3) 섹션 스크롤(풀페이지): PC(1024px 이상)에서 휠 한 번에 한 섹션씩 이동
+      - 성공사례, 강의/세미나 페이지는 NO_FP_PATHS 에 주소를 넣어서 제외
+*/
+(function () {
+  if (window.__brCommon) return; window.__brCommon = 1;
+
+  /* ===== 설정 ===== */
+  var FP_ON = true;                       // 섹션 스크롤 쓰지 않으면 false (추가금 미선택 시)
+  var NO_FP_PATHS = ['/case', '/edu'];    // 섹션 스크롤 뺄 페이지 주소(아임웹 실제 URL로 바꾸기). 하위 주소까지 포함
+  var SNAP_SELECTOR = 'section[data-screen-label], .br-snap'; // 멈출 위치. 아임웹 기본 위젯 섹션은 섹션 설정의 CSS 클래스에 br-snap 추가
+  var HEADER_OFFSET = 0;                  // 고정 헤더 때문에 가려지면 헤더 높이(px) 입력
+
+  var path = location.pathname.replace(/\/+$/, '') || '/';
+  var noFp = !FP_ON || NO_FP_PATHS.some(function (p) { return path === p || path.indexOf(p + '/') === 0; }) || document.querySelector('[data-no-fp]');
+
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (w) {
+      var s = w.closest('[data-fit-box]') || w.closest('section'); if (!s) return;
+      w.style.zoom = 1;
+      var cs = getComputedStyle(s);
+      var av = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var z = 1;
+      for (var i = 0; i < 6; i++) {
+        var h = w.getBoundingClientRect().height; if (h <= av + 1) break;
+        z = Math.max(0.6, z * av / h * 0.995); w.style.zoom = String(z); if (z <= 0.6) break;
+      }
+    });
+  }
+  function anim() {
+    var els = document.querySelectorAll('[data-anim]:not([data-in])');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.setAttribute('data-in', '1'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute('data-in', '1'); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  function refresh() { fit(); anim(); steps(); typing(); setTimeout(fit, 300); setTimeout(function () { fit(); anim(); }, 900); setTimeout(fit, 2000); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+  /* 스크롤 단계 섹션(메인 칼국수집→스타벅스): 스크롤 위치에 따라 STEP 1~3 강조 */
+  function steps() {
+    document.querySelectorAll('[data-fp-steps]').forEach(function (sec) {
+      var vh = window.innerHeight, n = Math.max(1, Math.round(sec.offsetHeight / vh));
+      var i = Math.floor((-sec.getBoundingClientRect().top + vh * 0.5) / vh);
+      i = Math.max(0, Math.min(n - 1, i)); if (sec.getAttribute('data-step') !== String(i)) sec.setAttribute('data-step', i);
+    });
+  }
+  window.addEventListener('scroll', steps, { passive: true }); window.addEventListener('resize', steps);
+  /* 메인 히어로 타이핑 효과: data-br-type 글자를 한 글자씩 썼다 지웠다 반복 */
+  function typing() {
+    document.querySelectorAll('[data-br-type]').forEach(function (el) {
+      if (el.__typing) return; el.__typing = 1;
+      var full = el.getAttribute('data-br-type'), tn = el.firstChild;
+      if (!tn || tn.nodeType !== 3) { tn = document.createTextNode(''); el.insertBefore(tn, el.firstChild); }
+      var n = 0, L = full.length;
+      tn.nodeValue = '';
+      function tick(dir) {
+        n += dir; tn.nodeValue = full.slice(0, n);
+        if (dir > 0 && n >= L) setTimeout(function () { tick(-1); }, 2200);
+        else if (dir < 0 && n <= 0) setTimeout(function () { tick(1); }, 600);
+        else setTimeout(function () { tick(dir); }, dir > 0 ? 140 : 60);
+      }
+      setTimeout(function () { tick(1); }, 700);
+    });
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', refresh);
+  if (document.readyState !== 'loading') refresh(); else document.addEventListener('DOMContentLoaded', refresh);
+
+  if (noFp) return;
+  var lockEnd = 0, lastW = 0, after = false;
+  function secs() { return Array.prototype.filter.call(document.querySelectorAll(SNAP_SELECTOR), function (s) { return !(s.parentElement && s.parentElement.closest(SNAP_SELECTOR)) && s.offsetHeight > 150; }); }
+  function go(t) {
+    var y0 = window.scrollY, d = t - y0, T = 760, t0 = performance.now(); lockEnd = Date.now() + T;
+    var ez = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    (function step(now) { var k = Math.min(1, (now - t0) / T); window.scrollTo(0, y0 + d * ez(k)); if (k < 1) requestAnimationFrame(step); else after = true; })(performance.now());
+  }
+  function points() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ps = secs().map(function (s) { return Math.round(s.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET); }).concat(Array.prototype.map.call(document.querySelectorAll('[data-fp-step]'), function (m) { return Math.round(m.getBoundingClientRect().top + window.scrollY); })).filter(function (p) { return p < max - 2; });
+    ps.push(max); return Array.from(new Set(ps)).sort(function (a, b) { return a - b; });
+  }
+  function move(dir, e) {
+    var y = window.scrollY, vh = window.innerHeight;
+    var cur = secs().find(function (s) { var r = s.getBoundingClientRect(); return r.top <= 2 + HEADER_OFFSET && r.bottom > 2; });
+    if (cur && cur.offsetHeight > vh + 4 && !cur.hasAttribute('data-fp-steps')) { var r = cur.getBoundingClientRect(); if (dir > 0 && r.bottom > vh + 4) return false; if (dir < 0 && r.top < -4) return false; }
+    var ps = points(); var t = dir > 0 ? ps.find(function (p) { return p > y + 4; }) : ps.slice().reverse().find(function (p) { return p < y - 4; });
+    if (t == null) return false; if (e) e.preventDefault(); go(t); return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || window.innerWidth < 1024 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var now = Date.now(), gap = now - lastW; lastW = now;
+    if (now < lockEnd) { e.preventDefault(); return; }
+    if (after && gap < 180) { e.preventDefault(); return; }
+    after = false; var dir = Math.sign(e.deltaY); if (!dir) return; move(dir, e);
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    var tg = e.target && e.target.tagName; if (/INPUT|TEXTAREA|SELECT/.test(tg || '') || window.innerWidth < 1024) return;
+    var k = e.key; var dir = (k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir) return; if (Date.now() < lockEnd) { e.preventDefault(); return; } move(dir, e);
+  });
+})();
+
+</script>
+</body></html>
